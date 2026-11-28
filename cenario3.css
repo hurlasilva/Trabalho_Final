@@ -9,12 +9,8 @@
 }
 
 @keyframes aparecerHistoria {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 body {
@@ -41,6 +37,7 @@ body {
     overflow: hidden;
 }
 
+/* FLOR AMARELA CLICÁVEL */
 .amarelo {
     position: absolute;
     width: 13.4%;
@@ -50,7 +47,23 @@ body {
     margin: 0;
     border: none;
     background: transparent;
+    cursor: pointer;
+    z-index: 10;
     transition: transform 0.2s ease;
+}
+
+.amarelo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.amarelo:hover {
+    transform: scale(1.15);
+}
+
+.amarelo:active {
+    transform: scale(0.95);
 }
 
 /* CADERNO RATO */
@@ -202,9 +215,7 @@ body {
     align-items: center;
     justify-content: center;
     line-height: 1;
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .botao-fechar:hover {
@@ -233,9 +244,7 @@ body {
     align-items: center;
     justify-content: center;
     z-index: 510;
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .rato-fechar:hover {
@@ -247,10 +256,7 @@ body {
     transform: scale(0.92);
 }
 
-/* =========================================
-   CARROSSEL DAS PÁGINAS DO CADERNO
-========================================= */
-
+/* CARROSSEL DAS PÁGINAS DO CADERNO */
 .paginas-overlay {
     position: fixed;
     inset: 0;
@@ -262,7 +268,6 @@ body {
     padding: 60px;
 }
 
-/* ÁREA FIXA DO CARROSSEL */
 .carrossel {
     position: relative;
     width: min(850px, 80vw);
@@ -273,7 +278,6 @@ body {
     overflow: hidden;
 }
 
-/* IMAGENS DAS PÁGINAS */
 .carrossel img {
     position: absolute;
     width: 100%;
@@ -313,12 +317,10 @@ body {
     transform: translateY(-50%) scale(1.1);
 }
 
-/* BOTÃO ANTERIOR */
 .carrossel-btn.anterior {
     left: 15px;
 }
 
-/* BOTÃO PRÓXIMO */
 .carrossel-btn.proximo {
     right: 15px;
 }
@@ -550,12 +552,8 @@ body {
 }
 
 @keyframes piscarDialogo {
-    0%, 100% {
-        opacity: 0.4;
-    }
-    50% {
-        opacity: 1;
-    }
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
 }
 
 /* OBJETIVOS DO JOGO */
@@ -567,7 +565,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* OBJETIVO PRINCIPAL */
 .objetivo-jogo {
     position: relative;
     width: 300px;
@@ -582,20 +579,15 @@ body {
     opacity: 0;
     visibility: hidden;
     transform: translateX(-20px);
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s ease,
-        visibility 0.3s;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
 }
 
-/* OBJETIVO VISÍVEL */
 .objetivo-jogo.visivel {
     opacity: 1;
     visibility: visible;
     transform: translateX(0);
 }
 
-/* CABEÇALHO */
 .objetivo-cabecalho {
     display: flex;
     justify-content: space-between;
@@ -607,7 +599,6 @@ body {
     letter-spacing: 2px;
 }
 
-/* BOTÃO MINIMIZAR */
 .objetivo-cabecalho button {
     width: 25px;
     height: 25px;
@@ -627,7 +618,6 @@ body {
     background: rgba(155, 122, 203, 0.5);
 }
 
-/* TEXTO DO OBJETIVO */
 .objetivo-jogo p {
     margin: 0;
     font-size: 14px;
@@ -635,12 +625,10 @@ body {
     color: #e5e5e5;
 }
 
-/* OBJETIVO MINIMIZADO */
 .objetivo-jogo.minimizado {
     display: none;
 }
 
-/* ABA PARA REABRIR */
 .objetivo-aba {
     display: none;
     width: 125px;
@@ -656,17 +644,13 @@ body {
     text-align: center;
     cursor: pointer;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
-/* MOSTRAR ABA */
 .objetivo-aba.visivel {
     display: block;
 }
 
-/* EFEITO AO PASSAR O MOUSE */
 .objetivo-aba:hover {
     background: rgba(75, 55, 100, 0.95);
     transform: translateX(4px);
@@ -711,7 +695,6 @@ body {
     z-index: 1000;
 }
 
-/* IMAGEM AMPLIADA */
 #imagemDestaque {
     display: block;
     max-width: 85vw;
@@ -724,7 +707,6 @@ body {
     animation: aparecerImagemDestaque 0.3s ease;
 }
 
-/* SOMENTE A CARTA DA LÍDIA FICA MENOR */
 #imagemDestaque.carta-lidia-destaque {
     max-width: 45vw;
     max-height: 65vh;
@@ -733,7 +715,6 @@ body {
     object-fit: contain;
 }
 
-/* ANIMAÇÃO DE ENTRADA */
 @keyframes aparecerImagemDestaque {
     from {
         opacity: 0;
@@ -745,7 +726,6 @@ body {
     }
 }
 
-/* BOTÃO FECHAR IMAGEM */
 #fecharImagemDestaque {
     position: absolute;
     top: 20px;
@@ -762,9 +742,7 @@ body {
     align-items: center;
     justify-content: center;
     line-height: 1;
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 #fecharImagemDestaque:hover {
@@ -776,10 +754,7 @@ body {
     transform: scale(0.9);
 }
 
-/* =====================================
-   TELA DE ITEM ADICIONADO
-===================================== */
-
+/* TELA DE ITEM ADICIONADO */
 .notificacao-item-inventario {
     display: none;
     position: fixed;
@@ -791,14 +766,12 @@ body {
     z-index: 2000;
 }
 
-/* FUNDO ESCURECIDO */
 .fundo-notificacao-item {
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.90);
 }
 
-/* PAINEL */
 .conteudo-notificacao-item {
     position: relative;
     width: 450px;
@@ -813,7 +786,6 @@ body {
     animation: aparecerNotificacao 0.4s ease;
 }
 
-/* TÍTULO */
 .titulo-notificacao-item {
     color: #d8bd80;
     font-size: 17px;
@@ -822,7 +794,6 @@ body {
     margin-top: 0;
 }
 
-/* IMAGEM MAIOR NA NOTIFICAÇÃO */
 .imagem-notificacao-item {
     width: 250px;
     height: 250px;
@@ -843,20 +814,17 @@ body {
     object-fit: contain;
 }
 
-/* NOME */
 .conteudo-notificacao-item h2 {
     font-size: 22px;
     margin: 10px 0;
 }
 
-/* DESCRIÇÃO */
 .conteudo-notificacao-item > p:not(.titulo-notificacao-item) {
     color: #bbb;
     font-size: 14px;
     line-height: 1.6;
 }
 
-/* BOTÃO */
 .conteudo-notificacao-item button {
     margin-top: 20px;
     padding: 11px 30px;
@@ -873,10 +841,7 @@ body {
     background: #aa9060;
 }
 
-/* =====================================
-   VISUALIZAÇÃO DOS OBJETOS
-===================================== */
-
+/* VISUALIZAÇÃO DOS OBJETOS */
 .visualizacao-item-inventario {
     display: none;
     position: fixed;
@@ -888,14 +853,12 @@ body {
     z-index: 2001;
 }
 
-/* FUNDO */
 .fundo-visualizacao-item {
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.92);
 }
 
-/* PAINEL */
 .conteudo-visualizacao-item {
     position: relative;
     width: 480px;
@@ -912,7 +875,6 @@ body {
     animation: aparecerNotificacao 0.4s ease;
 }
 
-/* TÍTULO */
 .titulo-visualizacao-item {
     color: #d8bd80;
     font-size: 17px;
@@ -920,7 +882,6 @@ body {
     letter-spacing: 3px;
 }
 
-/* IMAGEM AMPLIADA */
 .imagem-visualizacao-item {
     width: 100%;
     min-height: 250px;
@@ -941,21 +902,18 @@ body {
     filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.2));
 }
 
-/* NOME */
 .conteudo-visualizacao-item h2 {
     margin: 15px 0;
     color: #e6d5b2;
     font-size: 23px;
 }
 
-/* DESCRIÇÃO */
 .conteudo-visualizacao-item > p:not(.titulo-visualizacao-item) {
     color: #bbb;
     font-size: 15px;
     line-height: 1.7;
 }
 
-/* BOTÃO X DE FECHAR */
 .fechar-visualizacao-item {
     position: absolute;
     top: 10px;
@@ -973,7 +931,6 @@ body {
     color: #d8bd80;
 }
 
-/* BOTÃO RETIRAR DO INVENTÁRIO */
 .botao-fechar-objeto {
     margin-top: 20px;
     padding: 11px 35px;
@@ -990,10 +947,7 @@ body {
     background: #aa9060;
 }
 
-/* =====================================
-   ANIMAÇÕES
-===================================== */
-
+/* ANIMAÇÕES */
 @keyframes aparecerNotificacao {
     from {
         opacity: 0;
@@ -1005,10 +959,7 @@ body {
     }
 }
 
-/* =====================================
-   RESPONSIVIDADE
-===================================== */
-
+/* RESPONSIVIDADE */
 @media (max-width: 600px) {
     .conteudo-notificacao-item,
     .conteudo-visualizacao-item {

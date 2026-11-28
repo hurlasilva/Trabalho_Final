@@ -24,7 +24,6 @@
 
     <!-- CENÁRIO -->
     <div id="cenario">
-
         <!-- CADERNO RATO -->
         <button type="button" class="caderno-rato"
             onclick="abrirCadernoRato()">
@@ -37,37 +36,35 @@
             <img src="../assets/imagens/cadernocadeado.png" alt="Caderno Cadeado">
         </button>
 
-        <img src="../assets/imagens/amarelo.png"
-             class="amarelo"
-             alt="Flor amarela">
-
+        <!-- FLOR AMARELA -->
+        <button type="button"
+            class="amarelo"
+            onclick="coletarFlorAmarela()"
+            aria-label="Coletar flor amarela">
+            <img src="../assets/imagens/amarelo.png"
+                 alt="Flor amarela">
+        </button>
     </div>
 
     <!-- OBJETIVOS DO JOGO -->
     <div class="objetivos-container">
-
         <div class="objetivo-jogo" id="objetivoJogo">
-
             <div class="objetivo-cabecalho">
                 <span>OBJETIVO</span>
-
                 <button type="button"
                     id="minimizarObjetivo"
                     aria-label="Minimizar objetivo">−</button>
             </div>
-
             <p>Descubra qual a senha para abrir o caderno.</p>
         </div>
 
         <div class="objetivo-aba" id="abaObjetivo">
             OBJETIVO +
         </div>
-
     </div>
 
     <!-- INTERFACE DE DIÁLOGO -->
     <div id="interfaceDialogo" class="interface-dialogo">
-
         <img src=""
              alt=""
              id="imagemPersonagem"
@@ -85,24 +82,19 @@
 
     <!-- CADERNO CADEADO AMPLIADO -->
     <div class="overlay" id="cadernocadeadoOverlay">
-
         <div class="cadernocadeado-grande-wrapper">
-
             <img src="../assets/imagens/cadernocadeadoampliado.png"
                  class="cadernocadeado-grande"
                  alt="Caderno cadeado ampliado">
 
             <div class="cadeado-container">
-
                 <div class="roldanas">
-
                     <div class="roldana">
                         <button type="button"
                             onclick="girarRoldana(0, -1)"
                             aria-label="Diminuir primeiro número">▲</button>
 
                         <div class="numero-roldana" id="roldana0">0</div>
-
                         <button type="button"
                             onclick="girarRoldana(0, 1)"
                             aria-label="Aumentar primeiro número">▼</button>
@@ -114,7 +106,6 @@
                             aria-label="Diminuir segundo número">▲</button>
 
                         <div class="numero-roldana" id="roldana1">0</div>
-
                         <button type="button"
                             onclick="girarRoldana(1, 1)"
                             aria-label="Aumentar segundo número">▼</button>
@@ -124,39 +115,29 @@
                         <button type="button"
                             onclick="girarRoldana(2, -1)"
                             aria-label="Diminuir terceiro número">▲</button>
-
                         <div class="numero-roldana" id="roldana2">0</div>
-
                         <button type="button"
                             onclick="girarRoldana(2, 1)"
                             aria-label="Aumentar terceiro número">▼</button>
                     </div>
-
                 </div>
-
                 <button type="button"
                     class="botao-verificar"
                     onclick="verificarCombinacao()">
                     VERIFICAR
                 </button>
-
                 <p id="mensagemCadeado"></p>
-
             </div>
-
             <button type="button"
                 class="botao-fechar"
                 onclick="fecharCadernoCadeado()"
                 aria-label="Fechar caderno">×</button>
-
         </div>
     </div>
 
     <!-- CARROSSEL DAS PÁGINAS DO CADERNO -->
     <div class="paginas-overlay" id="paginasOverlay">
-
         <div class="carrossel">
-
             <button type="button"
                 class="carrossel-btn anterior"
                 onclick="mudarPagina(-1)"
@@ -178,7 +159,6 @@
             <div class="contador-paginas" id="contadorPaginas">
                 1 / 5
             </div>
-
         </div>
 
         <button type="button"
@@ -187,14 +167,11 @@
             aria-label="Fechar páginas">
             ×
         </button>
-
     </div>
 
     <!-- NOVO CADERNO DESBLOQUEADO -->
     <div class="overlay" id="cadernoDesbloqueadoOverlay">
-
         <div class="caderno-desbloqueado-wrapper">
-
             <img src="../assets/imagens/caderno_aberto.png"
                  class="caderno-desbloqueado-grande"
                  alt="Novo caderno desbloqueado">
@@ -208,15 +185,12 @@
                 class="botao-fechar"
                 onclick="fecharCadernoDesbloqueado()"
                 aria-label="Fechar novo caderno">×</button>
-
         </div>
     </div>
 
     <!-- CARTA ABERTA -->
     <div class="overlay" id="cartaabertaOverlay">
-
         <div class="carta-aberta-wrapper">
-
             <img src="../assets/imagens/cartaaberta.png"
                  class="carta-aberta"
                  alt="Carta aberta">
@@ -225,72 +199,47 @@
                 class="botao-fechar"
                 onclick="fecharCartaAberta()"
                 aria-label="Fechar carta">×</button>
-
         </div>
     </div>
 
     <!-- INVENTÁRIO DA PERSONAGEM -->
     <div id="inventarioJogador" class="inventario-jogador">
-
         <div class="inventario-cabecalho">
-
             <span>INVENTÁRIO</span>
-
             <span id="contadorInventario">0 itens</span>
-
         </div>
 
         <div class="inventario-conteudo">
-
             <div id="listaItensInventario"
                  class="lista-itens-inventario">
             </div>
-
             <p id="descricaoItemInventario"
                class="descricao-item-inventario">
                 Selecione um item para visualizar sua descrição.
             </p>
-
         </div>
-
     </div>
 
-    <!-- =====================================
-         TELA DE ITEM ADICIONADO AO INVENTÁRIO
-    ===================================== -->
-
+    <!-- TELA DE ITEM ADICIONADO AO INVENTÁRIO -->
     <div id="notificacaoItemInventario" class="notificacao-item-inventario">
-
         <div class="fundo-notificacao-item"></div>
-
         <div class="conteudo-notificacao-item">
-
             <p class="titulo-notificacao-item">
                 ITEM ADICIONADO AO INVENTÁRIO
             </p>
-
             <div class="imagem-notificacao-item">
                 <img id="imagemNotificacaoItem" src="" alt="">
             </div>
-
             <h2 id="nomeNotificacaoItem"></h2>
-
             <p id="descricaoNotificacaoItem"></p>
-
             <button type="button" onclick="fecharNotificacaoItem()">
                 CONTINUAR
             </button>
-
         </div>
-
     </div>
 
-    <!-- =====================================
-         VISUALIZAÇÃO DE OBJETOS DO INVENTÁRIO
-    ===================================== -->
-
+    <!-- VISUALIZAÇÃO DE OBJETOS DO INVENTÁRIO -->
     <div id="visualizacaoItemInventario" class="visualizacao-item-inventario">
-
         <div
             class="fundo-visualizacao-item"
             onclick="fecharVisualizacaoItem()">
@@ -298,52 +247,32 @@
 
         <div class="conteudo-visualizacao-item">
 
-            <!-- BOTÃO PARA FECHAR A VISUALIZAÇÃO -->
             <button
                 type="button"
                 class="fechar-visualizacao-item"
                 onclick="fecharVisualizacaoItem()"
                 aria-label="Fechar objeto">
-
                 ×
-
             </button>
 
-            <p class="titulo-visualizacao-item">
-                OBJETO ENCONTRADO
-            </p>
+            <p class="titulo-visualizacao-item"> OBJETO ENCONTRADO </p>
 
             <div class="imagem-visualizacao-item">
-
                 <img id="imagemObjetoInventario" src="" alt="">
-
             </div>
 
             <h2 id="nomeObjetoInventario"></h2>
 
             <p id="descricaoObjetoInventario"></p>
 
-            <!-- BOTÃO PARA RETIRAR O ITEM DO INVENTÁRIO -->
             <button
-                type="button"
-                class="botao-fechar-objeto"
-                onclick="removerItemVisualizado()">
-
-                RETIRAR DO INVENTÁRIO
-
-            </button>
-
+                type="button" class="botao-fechar-objeto" onclick="removerItemVisualizado()"> RETIRAR DO INVENTÁRIO </button>
         </div>
-
     </div>
 
-    <!-- JAVASCRIPT -->
     <script src="../js/sistemas/musica.js"></script>
     <script src="../js/sistemas/configuracoes.js"></script>
-
-    <!-- INVENTÁRIO ORIGINAL DO PROJETO -->
     <script src="../js/sistemas/inventario.js"></script>
-
     <script src="../js/cenario3/dialogo3.js"></script>
     <script src="../js/historia/objetivos.js"></script>
     <script src="../js/cenario3/caderno.js"></script>

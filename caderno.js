@@ -66,6 +66,58 @@ function atualizarObjetosColetados() {
 
     }
 
+    // FLOR AMARELA
+    if (verificarItemInventario("flor_amarela")) {
+
+        const florAmarela = document.querySelector(".amarelo");
+
+        if (florAmarela) {
+            florAmarela.style.display = "none";
+        }
+
+    }
+
+}
+
+
+/* ========================================
+   COLETAR FLOR AMARELA
+======================================== */
+
+function coletarFlorAmarela() {
+
+    // IMPEDIR COLETA DUPLICADA
+    if (verificarItemInventario("flor_amarela")) {
+
+        atualizarObjetosColetados();
+
+        return;
+
+    }
+
+    // ESCONDER A FLOR DO CENÁRIO
+    const florAmarela = document.querySelector(".amarelo");
+
+    if (florAmarela) {
+        florAmarela.style.display = "none";
+    }
+
+    // NÃO EXECUTAR NENHUMA AÇÃO EXTRA AO FECHAR A NOTIFICAÇÃO
+    acaoAposNotificacao = null;
+
+    // ADICIONAR A FLOR AO INVENTÁRIO
+    adicionarItemComNotificacao({
+
+        id: "flor_amarela",
+
+        nome: "Planta Arnica",
+
+        imagem: "../assets/imagens/amarelo.png",
+
+        descricao: "Uma pequena flor amarela encontrada no cenário. Sua aparência delicada pode esconder alguma importância para a investigação."
+
+    });
+
 }
 
 
