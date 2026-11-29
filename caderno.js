@@ -80,9 +80,7 @@ function atualizarObjetosColetados() {
 }
 
 
-/* ========================================
-   COLETAR FLOR AMARELA
-======================================== */
+/* COLETAR FLOR AMARELA */
 
 function coletarFlorAmarela() {
 

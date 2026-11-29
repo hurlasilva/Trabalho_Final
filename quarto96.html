@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa Glória - Cenario 3</title>
+
+    <link rel="stylesheet" href="../css/quarto96.css">
+    <link rel="stylesheet" href="../css/inventario.css">
+
+    <script>
+        if (new URLSearchParams(window.location.search).get("fadein") === "1") {
+            document.documentElement.classList.add("fade-in-historia");
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- MÚSICA DE FUNDO -->
+    <audio id="musicaFundo" loop style="display: none;">
+        <source src="../assets/audio/audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- CENÁRIO -->
+    <div id="cenario">
+
+        <!-- APARELHO DE PRESSÃO CLICÁVEL -->
+        <button
+            type="button"
+            class="pressao"
+            id="botaoPressao"
+            aria-label="Coletar aparelho de pressão">
+
+            <img
+                src="../assets/imagens/pressao.png"
+                alt="Aparelho de pressão">
+        </button>
+        <div class="cassandra">
+            <img src="../assets/imagens/cassandra.png" alt="Cassandra">
+        </div>
+
+    </div>
+
+    <!-- OBJETIVOS DO JOGO -->
+    <div class="objetivos-container">
+
+        <div class="objetivo-jogo" id="objetivoJogo">
+
+            <div class="objetivo-cabecalho">
+                <span>OBJETIVO</span>
+
+                <button
+                    type="button"
+                    id="minimizarObjetivo"
+                    aria-label="Minimizar objetivo">
+                    −
+                </button>
+            </div>
+
+            <p>Descubra qual a senha para abrir o caderno.</p>
+
+        </div>
+
+        <div class="objetivo-aba" id="abaObjetivo">
+            OBJETIVO +
+        </div>
+
+    </div>
+
+    <!-- INTERFACE DE DIÁLOGO -->
+    <div id="interfaceDialogo" class="interface-dialogo">
+
+        <img
+            src=""
+            alt=""
+            id="imagemPersonagem"
+            class="imagem-personagem">
+
+        <div class="caixa-dialogo">
+
+            <div class="nome-personagem">Personagem</div>
+
+            <div class="texto-dialogo"></div>
+
+            <div class="indicador-dialogo">
+                Clique ou pressione ENTER para continuar ▼
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INVENTÁRIO DA PERSONAGEM -->
+    <div id="inventarioJogador" class="inventario-jogador">
+
+        <div class="inventario-cabecalho">
+
+            <span>INVENTÁRIO</span>
+
+            <span id="contadorInventario">0 itens</span>
+
+        </div>
+
+        <div class="inventario-conteudo">
+
+            <div
+                id="listaItensInventario"
+                class="lista-itens-inventario">
+            </div>
+
+            <p
+                id="descricaoItemInventario"
+                class="descricao-item-inventario">
+
+                Selecione um item para visualizar sua descrição.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- BOTÃO PARA RETOMAR O DIÁLOGO APÓS CONSULTAR O INVENTÁRIO -->
+    <button
+        type="button"
+        id="botaoContinuarInventario"
+        class="botao-proximo-inventario"
+        style="display: none;">
+
+        CONTINUAR DIÁLOGO
+
+    </button>
+
+    <!-- TELA DE ITEM ADICIONADO AO INVENTÁRIO -->
+    <div
+        id="notificacaoItemInventario"
+        class="notificacao-item-inventario">
+
+        <div class="fundo-notificacao-item"></div>
+
+        <div class="conteudo-notificacao-item">
+
+            <p class="titulo-notificacao-item">
+                ITEM ADICIONADO AO INVENTÁRIO
+            </p>
+
+            <div class="imagem-notificacao-item">
+                <img id="imagemNotificacaoItem" src="" alt="">
+            </div>
+
+            <h2 id="nomeNotificacaoItem"></h2>
+
+            <p id="descricaoNotificacaoItem"></p>
+
+            <button
+                type="button"
+                onclick="fecharNotificacaoItem()">
+
+                CONTINUAR
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- VISUALIZAÇÃO DE OBJETOS DO INVENTÁRIO -->
+    <div
+        id="visualizacaoItemInventario"
+        class="visualizacao-item-inventario">
+
+        <div
+            class="fundo-visualizacao-item"
+            onclick="fecharVisualizacaoItem()">
+        </div>
+
+        <div class="conteudo-visualizacao-item">
+
+            <button
+                type="button"
+                class="fechar-visualizacao-item"
+                onclick="fecharVisualizacaoItem()"
+                aria-label="Fechar objeto">
+
+                ×
+
+            </button>
+
+            <p class="titulo-visualizacao-item">
+                OBJETO ENCONTRADO
+            </p>
+
+            <div class="imagem-visualizacao-item">
+                <img id="imagemObjetoInventario" src="" alt="">
+            </div>
+
+            <h2 id="nomeObjetoInventario"></h2>
+
+            <p id="descricaoObjetoInventario"></p>
+
+            <button
+                type="button"
+                class="botao-fechar-objeto"
+                onclick="removerItemVisualizado()">
+
+                RETIRAR DO INVENTÁRIO
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/sistemas/musica.js"></script>
+    <script src="../js/sistemas/configuracoes.js"></script>
+    <script src="../js/sistemas/inventario.js"></script>
+    <script src="../js/historia/dialogo5.js"></script>
+    <script src="../js/historia/objetivos.js"></script>
+
+</body>
+</html>
