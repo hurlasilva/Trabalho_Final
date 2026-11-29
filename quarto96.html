@@ -26,7 +26,6 @@
     <!-- CENÁRIO -->
     <div id="cenario">
 
-        <!-- APARELHO DE PRESSÃO CLICÁVEL -->
         <button
             type="button"
             class="pressao"
@@ -37,6 +36,7 @@
                 src="../assets/imagens/pressao.png"
                 alt="Aparelho de pressão">
         </button>
+
         <div class="cassandra">
             <img src="../assets/imagens/cassandra.png" alt="Cassandra">
         </div>
@@ -92,7 +92,7 @@
 
     </div>
 
-    <!-- INVENTÁRIO DA PERSONAGEM -->
+    <!-- INVENTÁRIO -->
     <div id="inventarioJogador" class="inventario-jogador">
 
         <div class="inventario-cabecalho">
@@ -122,7 +122,7 @@
 
     </div>
 
-    <!-- BOTÃO PARA RETOMAR O DIÁLOGO APÓS CONSULTAR O INVENTÁRIO -->
+    <!-- BOTÃO PARA RETOMAR O DIÁLOGO -->
     <button
         type="button"
         id="botaoContinuarInventario"
@@ -133,7 +133,7 @@
 
     </button>
 
-    <!-- TELA DE ITEM ADICIONADO AO INVENTÁRIO -->
+    <!-- NOTIFICAÇÃO DE ITEM ADICIONADO -->
     <div
         id="notificacaoItemInventario"
         class="notificacao-item-inventario">
@@ -154,34 +154,27 @@
 
             <p id="descricaoNotificacaoItem"></p>
 
-            <button
-                type="button"
-                onclick="fecharNotificacaoItem()">
-
+            <button type="button" id="botaoFecharNotificacao">
                 CONTINUAR
-
             </button>
 
         </div>
 
     </div>
 
-    <!-- VISUALIZAÇÃO DE OBJETOS DO INVENTÁRIO -->
+    <!-- VISUALIZAÇÃO DE OBJETOS -->
     <div
         id="visualizacaoItemInventario"
         class="visualizacao-item-inventario">
 
-        <div
-            class="fundo-visualizacao-item"
-            onclick="fecharVisualizacaoItem()">
-        </div>
+        <div class="fundo-visualizacao-item"></div>
 
         <div class="conteudo-visualizacao-item">
 
             <button
                 type="button"
                 class="fechar-visualizacao-item"
-                onclick="fecharVisualizacaoItem()"
+                id="botaoFecharVisualizacao"
                 aria-label="Fechar objeto">
 
                 ×
@@ -203,7 +196,7 @@
             <button
                 type="button"
                 class="botao-fechar-objeto"
-                onclick="removerItemVisualizado()">
+                id="botaoRemoverObjeto">
 
                 RETIRAR DO INVENTÁRIO
 

@@ -1,4 +1,3 @@
-
 /* ========================================
    ELEMENTOS DA INTERFACE
 ======================================== */
@@ -10,69 +9,46 @@ const textoDialogo = document.querySelector(".texto-dialogo");
 const caixaDialogo = document.querySelector(".caixa-dialogo");
 const indicadorDialogo = document.querySelector(".indicador-dialogo");
 
-let fala2 = 0;
-
-
-/* ========================================
-   BOTÃO CONTINUAR DIÁLOGO
-   EXCLUSIVO DA CONSULTA AO INVENTÁRIO
-======================================== */
-
-// LOCALIZAR O BOTÃO NO HTML
-let botaoContinuarInventario = document.getElementById(
+const botaoContinuarInventario = document.getElementById(
     "botaoContinuarInventario"
 );
 
-// SE NÃO EXISTIR, CRIAR AUTOMATICAMENTE
-if (!botaoContinuarInventario) {
+let dialogoAtivo = false;
+let escolhaAtiva = false;
+let imagemDestaqueAtiva = false;
 
-    botaoContinuarInventario = document.createElement("button");
+let aguardandoConsultaInventario = false;
+let botaoInventarioUtilizado = false;
+let aguardandoPressao = false;
 
-    botaoContinuarInventario.id = "botaoContinuarInventario";
-    botaoContinuarInventario.type = "button";
-    botaoContinuarInventario.textContent = "CONTINUAR DIÁLOGO";
-    botaoContinuarInventario.className = "botao-proximo-inventario";
-
-}
-
-// COLOCAR O BOTÃO DIRETAMENTE NO BODY
-// ISSO EVITA QUE ELE FIQUE PRESO ATRÁS DE OUTROS ELEMENTOS
-document.body.appendChild(botaoContinuarInventario);
-
-// CONFIGURAR O BOTÃO
-botaoContinuarInventario.textContent = "CONTINUAR DIÁLOGO";
-botaoContinuarInventario.type = "button";
-botaoContinuarInventario.className = "botao-proximo-inventario";
-
-// COMEÇAR ESCONDIDO
-botaoContinuarInventario.hidden = true;
-
-botaoContinuarInventario.style.setProperty(
-    "display",
-    "none",
-    "important"
-);
-
-// ESTILIZAÇÃO
-botaoContinuarInventario.style.position = "fixed";
-botaoContinuarInventario.style.left = "50%";
-botaoContinuarInventario.style.bottom = "25px";
-botaoContinuarInventario.style.transform = "translateX(-50%)";
-botaoContinuarInventario.style.zIndex = "2147483647";
-botaoContinuarInventario.style.padding = "12px 35px";
-botaoContinuarInventario.style.background = "#8b754c";
-botaoContinuarInventario.style.border = "1px solid #b69b63";
-botaoContinuarInventario.style.borderRadius = "5px";
-botaoContinuarInventario.style.color = "white";
-botaoContinuarInventario.style.fontSize = "14px";
-botaoContinuarInventario.style.fontWeight = "bold";
-botaoContinuarInventario.style.letterSpacing = "1px";
-botaoContinuarInventario.style.cursor = "pointer";
-botaoContinuarInventario.style.pointerEvents = "auto";
+let itemVisualizadoAtual = null;
+let acaoAposNotificacao = null;
 
 
 /* ========================================
-   CRIAR ÁREA DAS OPÇÕES
+   REGISTRO DAS ESCOLHAS DO JOGADOR
+======================================== */
+
+const escolhasJogador = {
+    confiancaEnfermeira: 0,
+    abriuCaderno: false,
+    encontrouFotografia: false
+};
+
+
+/* ========================================
+   CONTROLE DAS SEQUÊNCIAS DE DIÁLOGO
+======================================== */
+
+let pilhaDialogos = [];
+
+function obterDialogoAtual() {
+    return pilhaDialogos[pilhaDialogos.length - 1];
+}
+
+
+/* ========================================
+   ÁREA DAS OPÇÕES
 ======================================== */
 
 const opcoesDialogo = document.createElement("div");
@@ -84,7 +60,7 @@ caixaDialogo.appendChild(opcoesDialogo);
 
 
 /* ========================================
-   CRIAR ÁREA DE APRESENTAÇÃO DE IMAGEM
+   ÁREA DE APRESENTAÇÃO DE IMAGEM
 ======================================== */
 
 const apresentacaoImagem = document.createElement("div");
@@ -94,7 +70,9 @@ apresentacaoImagem.className = "apresentacao-imagem";
 
 apresentacaoImagem.innerHTML = `
     <img id="imagemDestaque" src="" alt="Imagem apresentada">
-    <button type="button"
+
+    <button
+        type="button"
         id="fecharImagemDestaque"
         aria-label="Fechar imagem">
         ×
@@ -108,162 +86,39 @@ const botaoFecharImagem = document.getElementById("fecharImagemDestaque");
 
 
 /* ========================================
-   CONTROLE DA CONVERSA
-======================================== */
-
-let dialogoAtivo = false;
-let escolhaAtiva = false;
-let imagemDestaqueAtiva = false;
-let acaoAposImagem = null;
-
-// CONTROLE DA CONSULTA AO INVENTÁRIO
-let aguardandoConsultaInventario = false;
-
-// IMPEDIR A REUTILIZAÇÃO DO BOTÃO
-let botaoInventarioUtilizado = false;
-
-// CONTROLE DA ESPERA PELO APARELHO DE PRESSÃO
-let aguardandoPressao = false;
-
-// ITEM ATUALMENTE ABERTO NO INVENTÁRIO
-let itemVisualizadoAtual = null;
-
-
-// REGISTRO DAS ESCOLHAS DO JOGADOR
-const escolhasJogador = {
-    confiancaEnfermeira: 0,
-    abriuCaderno: false,
-    encontrouFotografia: false
-};
-
-
-// CONTROLE DAS SEQUÊNCIAS DE DIÁLOGO
-let pilhaDialogos = [];
-
-
-// RETORNAR SEQUÊNCIA ATUAL
-function obterDialogoAtual() {
-    return pilhaDialogos[pilhaDialogos.length - 1];
-}
-
-
-/* ========================================
    SISTEMA DE CONSULTA AO INVENTÁRIO
 ======================================== */
 
-// PAUSAR O DIÁLOGO E MOSTRAR O INVENTÁRIO
+// PAUSAR O DIÁLOGO E ABRIR O INVENTÁRIO
 function pausarParaConsultarInventario() {
 
-    // IMPEDIR QUE O BOTÃO SEJA UTILIZADO NOVAMENTE
     if (botaoInventarioUtilizado) return;
 
     aguardandoConsultaInventario = true;
 
-    // ESCONDER A INTERFACE DO DIÁLOGO
     interfaceDialogo.style.display = "none";
     imagemPersonagem.style.display = "none";
 
-    // GARANTIR QUE O BOTÃO ESTEJA NO BODY
-    document.body.appendChild(botaoContinuarInventario);
+    botaoContinuarInventario.style.display = "block";
 
-    // MOSTRAR O BOTÃO ANTES DE ABRIR O INVENTÁRIO
-    botaoContinuarInventario.hidden = false;
-
-    botaoContinuarInventario.style.setProperty(
-        "display",
-        "block",
-        "important"
-    );
-
-    botaoContinuarInventario.style.setProperty(
-        "visibility",
-        "visible",
-        "important"
-    );
-
-    botaoContinuarInventario.style.setProperty(
-        "opacity",
-        "1",
-        "important"
-    );
-
-    botaoContinuarInventario.style.setProperty(
-        "z-index",
-        "2147483647",
-        "important"
-    );
-
-    // ABRIR O INVENTÁRIO
-    try {
-
-        if (typeof controlarInventario === "function") {
-
-            controlarInventario(true);
-
-        } else {
-
-            console.error(
-                "A função controlarInventario() não foi encontrada. Verifique inventario.js."
-            );
-
-        }
-
-    } catch (erro) {
-
-        console.error("Erro ao abrir o inventário:", erro);
-
-    }
-
+    // O inventario.js controla automaticamente sua própria visibilidade.
 }
 
 
 // CONTINUAR O DIÁLOGO APÓS CONSULTAR O INVENTÁRIO
 function continuarDialogoAposInventario() {
 
-    // VERIFICAR SE O JOGADOR ESTÁ NA ETAPA CORRETA
     if (!aguardandoConsultaInventario) return;
 
     aguardandoConsultaInventario = false;
-
-    // MARCAR O BOTÃO COMO UTILIZADO
     botaoInventarioUtilizado = true;
 
-    // ESCONDER O BOTÃO
-    botaoContinuarInventario.style.setProperty(
-        "display",
-        "none",
-        "important"
-    );
+    botaoContinuarInventario.style.display = "none";
 
-    botaoContinuarInventario.hidden = true;
-
-    // FECHAR O INVENTÁRIO
-    try {
-
-        if (typeof controlarInventario === "function") {
-
-            controlarInventario(false);
-
-        } else {
-
-            console.error(
-                "A função controlarInventario() não foi encontrada."
-            );
-
-        }
-
-    } catch (erro) {
-
-        console.error("Erro ao fechar o inventário:", erro);
-
-    }
-
-    // MOSTRAR NOVAMENTE A INTERFACE DO DIÁLOGO
+    // Reabre a interface de diálogo.
     interfaceDialogo.style.display = "block";
 
-    // CONTINUAR DA PRÓXIMA FALA
-    // NÃO CHAMAR iniciarDialogo()
-    // NÃO REINICIAR O ÍNDICE DA CONVERSA
+    // Mostra a próxima fala da sequência original.
     mostrarFala();
 
 }
@@ -303,143 +158,8 @@ function obterItensSalvosInventario() {
 
 }
 
-let acaoAposNotificacao = null;
 
-
-/* ========================================
-   COLETA DO APARELHO DE PRESSÃO
-======================================== */
-
-// DADOS DO APARELHO DE PRESSÃO
-const aparelhoPressao = {
-
-    id: "aparelho_pressao",
-    nome: "Esfigmomanômetro",
-    imagem: "../assets/imagens/pressao.png",
-    descricao: "Aparelho utilizado para medir a pressão arterial dos pacientes."
-
-};
-
-
-// FALAS APÓS COLETAR O APARELHO DE PRESSÃO
-const falasAposPressao = [
-
-    {
-        nome: "Amélia",
-        imagem: "../assets/imagens/personagem.png",
-        texto: "Lidia, vou buscar o esfigmomanômetro para a Olga. Ela tá muito nervosa, quero medir a pressão dela, para ver se precisa de medicação."
-    },
-
-    {
-        nome: "Lidia",
-        imagem: "../assets/imagens/Iara.png",
-        texto: "Claro, pessoas como eu e ele somos os problemátizadores para os criadores desse tormento e todo o resto."
-    }
-
-];
-
-
-// ELEMENTO DO CENÁRIO
-const botaoPressao = document.getElementById("botaoPressao");
-
-
-// VERIFICAR SE O APARELHO JÁ FOI COLETADO
-function verificarPressaoColetada() {
-
-    const itens = obterItensSalvosInventario();
-
-    const aparelhoColetado = itens.some(
-        item => item.id === aparelhoPressao.id
-    );
-
-    if (aparelhoColetado && botaoPressao) {
-
-        botaoPressao.style.display = "none";
-
-    }
-
-}
-
-
-// COLETAR APARELHO DE PRESSÃO
-function coletarPressao() {
-
-    if (!botaoPressao) return;
-
-    const itens = obterItensSalvosInventario();
-
-    const jaExiste = itens.some(
-        item => item.id === aparelhoPressao.id
-    );
-
-    if (jaExiste) {
-
-        botaoPressao.style.display = "none";
-
-        return;
-
-    }
-
-    // ADICIONAR AO INVENTÁRIO
-    adicionarItemInventario(aparelhoPressao);
-
-    // ESCONDER O OBJETO DO CENÁRIO
-    botaoPressao.style.display = "none";
-
-    // SE O JOGADOR ESTIVER AGUARDANDO ESTE ITEM
-    if (aguardandoPressao) {
-
-        acaoAposNotificacao = function() {
-
-            aguardandoPressao = false;
-
-            iniciarRamificacao(falasAposPressao);
-
-        };
-
-    }
-
-    // MOSTRAR NOTIFICAÇÃO
-    mostrarNotificacaoItem(aparelhoPressao);
-
-}
-
-
-// EVENTO DE CLIQUE NO APARELHO
-if (botaoPressao) {
-
-    botaoPressao.addEventListener("click", coletarPressao);
-
-}
-
-
-// VERIFICAR SE O APARELHO JÁ FOI COLETADO
-verificarPressaoColetada();
-
-
-/* ========================================
-   ADICIONAR ITEM COM NOTIFICAÇÃO
-======================================== */
-
-function adicionarItemComNotificacao(item) {
-
-    if (!item) return;
-
-    const itensAtuais = obterItensSalvosInventario();
-
-    const jaExiste = itensAtuais.some(
-        existente => existente.id === item.id
-    );
-
-    if (jaExiste) return;
-
-    adicionarItemInventario(item);
-
-    mostrarNotificacaoItem(item);
-
-}
-
-
+// MOSTRAR NOTIFICAÇÃO
 function mostrarNotificacaoItem(item) {
 
     const tela = document.getElementById(
@@ -467,7 +187,7 @@ function mostrarNotificacaoItem(item) {
 }
 
 
-// FECHAR NOTIFICAÇÃO E EXECUTAR A PRÓXIMA AÇÃO
+// FECHAR NOTIFICAÇÃO
 function fecharNotificacaoItem() {
 
     document.getElementById(
@@ -487,8 +207,137 @@ function fecharNotificacaoItem() {
 }
 
 
+// EVENTO PARA FECHAR A NOTIFICAÇÃO
+document.getElementById("botaoFecharNotificacao").addEventListener(
+    "click",
+    fecharNotificacaoItem
+);
+
+
+/* COLETA DO APARELHO DE PRESSÃO */
+
+const aparelhoPressao = {
+
+    id: "aparelho_pressao",
+    nome: "Esfigmomanômetro",
+    imagem: "../assets/imagens/pressao.png",
+    descricao: "Aparelho utilizado para medir a pressão arterial dos pacientes."
+
+};
+
+
+// FALAS APÓS COLETAR O APARELHO
+const falasAposPressao = [
+
+    {
+        nome: "Amélia",
+        imagem: "../assets/imagens/personagem.png",
+        texto: "Lidia, vou buscar o esfigmomanômetro para a Olga. Ela tá muito nervosa, quero medir a pressão dela, para ver se precisa de medicação."
+    },
+
+    {
+        nome: "Lidia",
+        imagem: "../assets/imagens/Iara.png",
+        texto: "Claro, pessoas como eu e ele somos os problemátizadores para os criadores desse tormento e todo o resto."
+    }
+
+];
+
+
+const botaoPressao = document.getElementById("botaoPressao");
+
+
+// VERIFICAR SE O APARELHO JÁ FOI COLETADO
+function verificarPressaoColetada() {
+
+    const itens = obterItensSalvosInventario();
+
+    const aparelhoColetado = itens.some(
+        item => item.id === aparelhoPressao.id
+    );
+
+    if (aparelhoColetado && botaoPressao) {
+        botaoPressao.style.display = "none";
+    }
+
+}
+
+
+// COLETAR APARELHO DE PRESSÃO
+function coletarPressao() {
+
+    if (!botaoPressao) return;
+
+    const itens = obterItensSalvosInventario();
+
+    const jaExiste = itens.some(
+        item => item.id === aparelhoPressao.id
+    );
+
+    if (jaExiste) {
+
+        botaoPressao.style.display = "none";
+
+        return;
+
+    }
+
+    adicionarItemInventario(aparelhoPressao);
+
+    botaoPressao.style.display = "none";
+
+    if (aguardandoPressao) {
+
+        acaoAposNotificacao = function() {
+
+            aguardandoPressao = false;
+
+            iniciarRamificacao(falasAposPressao);
+
+        };
+
+    }
+
+    mostrarNotificacaoItem(aparelhoPressao);
+
+}
+
+
+// EVENTO DE CLIQUE
+if (botaoPressao) {
+
+    botaoPressao.addEventListener("click", coletarPressao);
+
+}
+
+verificarPressaoColetada();
+
+
 /* ========================================
-   ABRIR OBJETOS DO INVENTÁRIO
+   ADICIONAR ITEM COM NOTIFICAÇÃO
+======================================== */
+
+function adicionarItemComNotificacao(item) {
+
+    if (!item) return;
+
+    const itensAtuais = obterItensSalvosInventario();
+
+    const jaExiste = itensAtuais.some(
+        existente => existente.id === item.id
+    );
+
+    if (jaExiste) return;
+
+    adicionarItemInventario(item);
+
+    mostrarNotificacaoItem(item);
+
+}
+
+
+/* ========================================
+   VISUALIZAÇÃO DOS OBJETOS DO INVENTÁRIO
 ======================================== */
 
 function abrirVisualizacaoItem(item) {
@@ -518,23 +367,12 @@ function abrirVisualizacaoItem(item) {
     ).textContent = item.descricao ||
         "Nenhuma descrição disponível.";
 
-    const botaoAcao = document.querySelector(
-        ".botao-fechar-objeto"
-    );
-
-    if (botaoAcao) {
-
-        botaoAcao.textContent = "Retirar do inventário";
-
-        botaoAcao.onclick = removerItemVisualizado;
-
-    }
-
     tela.style.display = "flex";
 
 }
 
 
+// FECHAR VISUALIZAÇÃO
 function fecharVisualizacaoItem() {
 
     document.getElementById(
@@ -546,6 +384,7 @@ function fecharVisualizacaoItem() {
 }
 
 
+// REMOVER ITEM DO INVENTÁRIO
 function removerItemVisualizado() {
 
     if (!itemVisualizadoAtual) return;
@@ -569,6 +408,35 @@ function removerItemVisualizado() {
 }
 
 
+// EVENTOS DA VISUALIZAÇÃO
+document.getElementById("fundoVisualizacaoItem");
+
+const fundoVisualizacao = document.querySelector(
+    ".fundo-visualizacao-item"
+);
+
+const botaoFecharVisualizacao = document.getElementById(
+    "botaoFecharVisualizacao"
+);
+
+const botaoRemoverObjeto = document.getElementById(
+    "botaoRemoverObjeto"
+);
+
+fundoVisualizacao.addEventListener("click", fecharVisualizacaoItem);
+
+botaoFecharVisualizacao.addEventListener(
+    "click",
+    fecharVisualizacaoItem
+);
+
+botaoRemoverObjeto.addEventListener(
+    "click",
+    removerItemVisualizado
+);
+
+
+// IDENTIFICAR ITEM CLICADO NO INVENTÁRIO
 const listaObjetosInventario = document.getElementById(
     "listaItensInventario"
 );
@@ -604,98 +472,33 @@ if (listaObjetosInventario) {
 
 document.addEventListener("keydown", function(event) {
 
-    if (event.key === "Escape") {
+    if (event.key !== "Escape") return;
 
-        const visualizacao = document.getElementById(
-            "visualizacaoItemInventario"
-        );
+    const visualizacao = document.getElementById(
+        "visualizacaoItemInventario"
+    );
 
-        const notificacao = document.getElementById(
-            "notificacaoItemInventario"
-        );
+    const notificacao = document.getElementById(
+        "notificacaoItemInventario"
+    );
 
-        if (visualizacao && visualizacao.style.display === "flex") {
+    if (visualizacao && visualizacao.style.display === "flex") {
 
-            event.preventDefault();
-            event.stopImmediatePropagation();
+        event.preventDefault();
+        event.stopImmediatePropagation();
 
-            fecharVisualizacaoItem();
+        fecharVisualizacaoItem();
 
-        } else if (notificacao && notificacao.style.display === "flex") {
+    } else if (notificacao && notificacao.style.display === "flex") {
 
-            event.preventDefault();
-            event.stopImmediatePropagation();
+        event.preventDefault();
+        event.stopImmediatePropagation();
 
-            fecharNotificacaoItem();
-
-        }
+        fecharNotificacaoItem();
 
     }
 
 });
-
-
-// REPRODUZIR SOM E INICIAR NOVO DIÁLOGO
-function reproduzirSomEIniciarDialogo() {
-
-    const arquivoSom = "../assets/audio/passos.mp3";
-
-    controlarInventario(true);
-
-    interfaceDialogo.style.display = "none";
-
-    dialogoAtivo = false;
-
-    const efeitosAtivos =
-        localStorage.getItem("efeitosAtivos") !== "false";
-
-    if (!efeitosAtivos) {
-
-        iniciarProximoDialogo();
-
-        return;
-
-    }
-
-    const som = new Audio(arquivoSom);
-
-    som.preload = "auto";
-
-    let dialogoIniciado = false;
-
-    function continuarConversa() {
-
-        if (dialogoIniciado) return;
-
-        dialogoIniciado = true;
-
-        iniciarProximoDialogo();
-
-    }
-
-    som.addEventListener("ended", continuarConversa, { once: true });
-
-    som.addEventListener("error", function() {
-
-        console.error(
-            "Não foi possível reproduzir o efeito sonoro:",
-            arquivoSom,
-            som.error
-        );
-
-        continuarConversa();
-
-    }, { once: true });
-
-    som.play().catch(function(erro) {
-
-        console.error("Erro ao iniciar o áudio:", erro);
-
-        continuarConversa();
-
-    });
-
-}
 
 
 /* ========================================
@@ -703,6 +506,12 @@ function reproduzirSomEIniciarDialogo() {
 ======================================== */
 
 const falas = [
+
+    {
+        nome: "Amélia",
+        imagem: "../assets/imagens/personagem.png",
+        texto: "<i>A Lidia acabou sair daqui, mas a Cassandra parenta estar mais calma...isso se ela não estiver fingindo. Aquela mulher, proxima das cama deve ser a outra paciênte.</i>"
+    },
 
     {
         nome: "Amélia",
@@ -772,7 +581,7 @@ const falas = [
     {
         nome: "Amélia",
         imagem: "../assets/imagens/personagem.png",
-        texto: "Pensamento: Então ela é a Dorothy! Ela tá indo para sala de experimentos.. estou ficando sem tempo!"
+        texto: "<i>Então ela é a Dorothy! Ela tá indo para sala de experimentos.. estou ficando sem tempo!</i>"
     },
 
     {
@@ -789,7 +598,7 @@ const falas = [
 
     {
         nome: "Amélia",
-        imagem: "../assets/imagens/olga.png",
+        imagem: "../assets/imagens/personagem.png",
         texto: "O que você pergunta para Olga?",
 
         opcoes: [
@@ -816,7 +625,7 @@ const falas = [
 
                     {
                         nome: "Olga",
-                        imagem: "../assets/imagens/personagem.png",
+                        imagem: "../assets/imagens/olga.png",
                         texto: "Talvez, você que deveria saber."
                     }
 
@@ -830,7 +639,7 @@ const falas = [
 
     {
         nome: "Amélia",
-        imagem: "../assets/imagens/.png",
+        imagem: "../assets/imagens/personagem.png",
         texto: "O que você faz?",
 
         opcoes: [
@@ -838,7 +647,6 @@ const falas = [
             {
                 texto: "Verificar as pistas coletadas no inventário.",
 
-                // ATIVAR A CONSULTA AO INVENTÁRIO
                 consultarInventario: true
 
             },
@@ -882,7 +690,7 @@ const falas = [
 
     {
         nome: "Amélia",
-        imagem: "../assets/imagens/.png",
+        imagem: "../assets/imagens/personagem.png",
         texto: "O que você fala?",
 
         opcoes: [
@@ -953,7 +761,7 @@ const falas = [
 
     {
         nome: "Amélia",
-        imagem: "../assets/imagens/.png",
+        imagem: "../assets/imagens/personagem.png",
         texto: "O que você faz?",
 
         opcoes: [
@@ -962,7 +770,6 @@ const falas = [
                 texto: "Pegar o esfigmomanômetro e mente para Lídia, que estava próxima.",
 
                 aguardarPressao: true,
-
                 falas: []
 
             },
@@ -996,24 +803,6 @@ const falas = [
 
         ]
 
-    },
-
-    {
-        nome: "Enfermeira",
-        imagem: "../assets/imagens/Iara.png",
-        texto: "Nossa, olha a hora! Preciso ir para meu intervalo.."
-    },
-
-    {
-        nome: "Enfermeira",
-        imagem: "../assets/imagens/Iara.png",
-        texto: "Nossa, olha a hora! Preciso ir para meu intervalo.."
-    },
-
-    {
-        nome: "Enfermeira",
-        imagem: "../assets/imagens/Iara.png",
-        texto: "Até logo, se precisar… sempre estou por aqui."
     }
 
 ];
@@ -1049,7 +838,7 @@ function mostrarFala() {
 
     nomePersonagem.textContent = fala.nome;
 
-    textoDialogo.textContent = fala.texto;
+    textoDialogo.innerHTML = fala.texto;
 
     imagemPersonagem.style.display = "none";
 
@@ -1060,7 +849,6 @@ function mostrarFala() {
     imagemPersonagem.style.display = "block";
 
     opcoesDialogo.innerHTML = "";
-
     opcoesDialogo.style.display = "none";
 
     escolhaAtiva = false;
@@ -1123,7 +911,10 @@ function mostrarFala() {
 }
 
 
-// INICIAR DIÁLOGO ORIGINAL
+/* ========================================
+   INICIAR DIÁLOGO
+======================================== */
+
 function iniciarDialogo() {
 
     pilhaDialogos = [];
@@ -1136,7 +927,6 @@ function iniciarDialogo() {
     });
 
     dialogoAtivo = true;
-
     escolhaAtiva = false;
 
     imagemPersonagem.style.display = "none";
@@ -1148,7 +938,10 @@ function iniciarDialogo() {
 }
 
 
-// INICIAR DIÁLOGO PERSONALIZADO
+/* ========================================
+   INICIAR DIÁLOGO PERSONALIZADO
+======================================== */
+
 function iniciarDialogoPersonalizado(novasFalas) {
 
     if (!Array.isArray(novasFalas)) {
@@ -1177,7 +970,6 @@ function iniciarDialogoPersonalizado(novasFalas) {
     escolhaAtiva = false;
 
     opcoesDialogo.innerHTML = "";
-
     opcoesDialogo.style.display = "none";
 
     imagemPersonagem.style.display = "none";
@@ -1189,7 +981,8 @@ function iniciarDialogoPersonalizado(novasFalas) {
 }
 
 
-// MOSTRAR OPÇÕES DE DIÁLOGO
+/* MOSTRAR OPÇÕES DE DIÁLOGO */
+
 function mostrarOpcoes(opcoes) {
 
     escolhaAtiva = true;
@@ -1197,7 +990,6 @@ function mostrarOpcoes(opcoes) {
     indicadorDialogo.style.display = "none";
 
     opcoesDialogo.innerHTML = "";
-
     opcoesDialogo.style.display = "flex";
 
     opcoes.forEach((opcao, indice) => {
@@ -1205,7 +997,6 @@ function mostrarOpcoes(opcoes) {
         const botao = document.createElement("button");
 
         botao.type = "button";
-
         botao.textContent = opcao.texto;
 
         botao.addEventListener("click", function(event) {
@@ -1223,7 +1014,10 @@ function mostrarOpcoes(opcoes) {
 }
 
 
-// ESCOLHER UMA OPÇÃO
+/* ========================================
+   ESCOLHER UMA OPÇÃO
+======================================== */
+
 function escolherOpcao(indice, opcoes) {
 
     if (!escolhaAtiva) return;
@@ -1235,12 +1029,10 @@ function escolherOpcao(indice, opcoes) {
     escolhaAtiva = false;
 
     opcoesDialogo.innerHTML = "";
-
     opcoesDialogo.style.display = "none";
 
     const dialogo = obterDialogoAtual();
 
-    // AVANÇAR O ÍNDICE PARA A PRÓXIMA FALA
     dialogo.indice++;
 
     if (opcaoEscolhida.alteracoes) {
@@ -1280,7 +1072,10 @@ function escolherOpcao(indice, opcoes) {
 }
 
 
-// EXECUTAR CONSEQUÊNCIAS DA ALTERNATIVA
+/* ========================================
+   EXECUTAR CONSEQUÊNCIAS DA OPÇÃO
+======================================== */
+
 function executarOpcao(opcaoEscolhida) {
 
     if (opcaoEscolhida.som) {
@@ -1328,25 +1123,21 @@ function reproduzirSomEExecutarOpcao(arquivoSom, opcaoEscolhida) {
 
     }
 
-    som.addEventListener("ended", finalizarSom);
+    som.addEventListener("ended", finalizarSom, { once: true });
+    som.addEventListener("error", finalizarSom, { once: true });
 
-    som.addEventListener("error", finalizarSom);
-
-    const resultadoReproducao = som.play();
-
-    if (resultadoReproducao !== undefined) {
-
-        resultadoReproducao.catch(finalizarSom);
-
-    }
+    som.play().catch(finalizarSom);
 
 }
 
 
-// CONTINUAR DEPOIS DA ESCOLHA
+/* ========================================
+   CONTINUAR DEPOIS DA ESCOLHA
+======================================== */
+
 function continuarOpcao(opcaoEscolhida) {
 
-    // VERIFICAR SE A OPÇÃO SOLICITA A CONSULTA AO INVENTÁRIO
+    // CONSULTAR INVENTÁRIO
     if (opcaoEscolhida.consultarInventario) {
 
         pausarParaConsultarInventario();
@@ -1355,7 +1146,7 @@ function continuarOpcao(opcaoEscolhida) {
 
     }
 
-    // VERIFICAR SE A OPÇÃO PRECISA AGUARDAR O APARELHO
+    // AGUARDAR COLETA DO APARELHO
     if (opcaoEscolhida.aguardarPressao) {
 
         const itens = obterItensSalvosInventario();
@@ -1380,6 +1171,7 @@ function continuarOpcao(opcaoEscolhida) {
 
     }
 
+    // APRESENTAR IMAGEM
     if (opcaoEscolhida.imagemDestaque) {
 
         abrirApresentacaoImagem(
@@ -1400,7 +1192,10 @@ function continuarOpcao(opcaoEscolhida) {
 }
 
 
-// INICIAR RAMIFICAÇÃO
+/* ========================================
+   INICIAR RAMIFICAÇÃO
+======================================== */
+
 function iniciarRamificacao(novasFalas) {
 
     if (novasFalas.length > 0) {
@@ -1416,62 +1211,6 @@ function iniciarRamificacao(novasFalas) {
     }
 
 }
-
-
-/* ========================================
-   APRESENTAR IMAGEM AMPLIADA
-======================================== */
-
-function abrirApresentacaoImagem(caminho, aoFechar = null) {
-
-    imagemDestaque.src = caminho;
-
-    imagemDestaque.alt = "Imagem de destaque da história";
-
-    imagemDestaque.classList.toggle(
-        "carta-lidia-destaque",
-        caminho.includes("cartalidia.png")
-    );
-
-    apresentacaoImagem.style.display = "flex";
-
-    imagemDestaqueAtiva = true;
-
-    acaoAposImagem = aoFechar;
-
-}
-
-
-// FECHAR IMAGEM AMPLIADA
-function fecharApresentacaoImagem() {
-
-    if (!imagemDestaqueAtiva) return;
-
-    apresentacaoImagem.style.display = "none";
-
-    imagemDestaqueAtiva = false;
-
-    if (acaoAposImagem) {
-
-        const acao = acaoAposImagem;
-
-        acaoAposImagem = null;
-
-        acao();
-
-    }
-
-}
-
-
-// BOTÃO PARA FECHAR A IMAGEM
-botaoFecharImagem.addEventListener("click", function(event) {
-
-    event.stopPropagation();
-
-    fecharApresentacaoImagem();
-
-});
 
 
 /* ========================================
@@ -1506,28 +1245,17 @@ function finalizarDialogo() {
     dialogoAtivo = false;
 
     escolhaAtiva = false;
-
     imagemDestaqueAtiva = false;
 
     aguardandoPressao = false;
-
     aguardandoConsultaInventario = false;
 
-    // ESCONDER O BOTÃO
-    botaoContinuarInventario.style.setProperty(
-        "display",
-        "none",
-        "important"
-    );
-
-    botaoContinuarInventario.hidden = true;
+    botaoContinuarInventario.style.display = "none";
 
     interfaceDialogo.style.display = "none";
-
     imagemPersonagem.style.display = "none";
 
     opcoesDialogo.innerHTML = "";
-
     opcoesDialogo.style.display = "none";
 
     apresentacaoImagem.style.display = "none";
@@ -1536,83 +1264,7 @@ function finalizarDialogo() {
 
     imagemDestaque.classList.remove("carta-lidia-destaque");
 
-    acaoAposImagem = null;
-
     pilhaDialogos = [];
-
-
-    // VERIFICAR CONFIGURAÇÕES DE ÁUDIO
-    const efeitosAtivos =
-        localStorage.getItem("efeitosAtivos") !== "false";
-
-    if (!efeitosAtivos) return;
-
-
-    // REPRODUZIR ÁUDIO E AGUARDAR SEU TÉRMINO
-    function reproduzirAudio(caminho, aoTerminar) {
-
-        const som = new Audio(caminho);
-
-        som.preload = "auto";
-
-        som.volume = 1;
-
-        let audioFinalizado = false;
-
-        function finalizarAudio() {
-
-            if (audioFinalizado) return;
-
-            audioFinalizado = true;
-
-            som.removeEventListener("ended", finalizarAudio);
-
-            som.removeEventListener("error", finalizarAudio);
-
-            aoTerminar();
-
-        }
-
-        som.addEventListener("ended", finalizarAudio);
-
-        som.addEventListener("error", function() {
-
-            console.error(
-                "Erro ao reproduzir áudio:",
-                caminho,
-                som.error
-            );
-
-            finalizarAudio();
-
-        }, { once: true });
-
-        som.play().catch(function(erro) {
-
-            console.error("Erro ao iniciar áudio:", erro);
-
-            finalizarAudio();
-
-        });
-
-    }
-
-
-    // PRIMEIRO: PASSOS
-    reproduzirAudio(
-        "../assets/audio/passos.mp3",
-        function() {
-
-            // SEGUNDO: PORTA
-            reproduzirAudio(
-                "../assets/audio/porta.mp3",
-                function() {
-
-                }
-            );
-
-        }
-    );
 
 }
 
@@ -1648,17 +1300,15 @@ document.addEventListener("click", function(event) {
 
 
 /* ========================================
-   AVANÇAR COM ENTER, ESPAÇO OU FECHAR COM ESC
+   AVANÇAR COM ENTER, ESPAÇO OU ESC
 ======================================== */
 
 document.addEventListener("keydown", function(event) {
 
     if (!dialogoAtivo) return;
 
-    // NÃO AVANÇAR ENQUANTO CONSULTA O INVENTÁRIO
     if (aguardandoConsultaInventario) return;
 
-    // NÃO AVANÇAR ENQUANTO AGUARDA O APARELHO
     if (aguardandoPressao) return;
 
     const notificacao = document.getElementById(
@@ -1666,13 +1316,10 @@ document.addEventListener("keydown", function(event) {
     );
 
     if (notificacao && notificacao.style.display === "flex") {
-
         return;
-
     }
 
     const quadroOverlay = document.getElementById("quadroOverlay");
-
     const papelOverlay = document.getElementById("papelOverlay");
 
     if (
@@ -1713,67 +1360,33 @@ document.addEventListener("keydown", function(event) {
 
 
 /* ========================================
-   DIÁLOGO APÓS ENCONTRAR TODAS AS PISTAS
+   REPRODUZIR PORTA E PASSOS ANTES DO DIÁLOGO
 ======================================== */
 
-function iniciarDialogoPistas() {
-
-    const falasPistas = [
-
-        {
-            nome: "Lidia",
-            imagem: "../assets/imagens/Iara.png",
-            texto: "Ei? Você! Entrega isso aqui pra Dorothy."
-        },
-
-        {
-            imagemDestaque: "../assets/imagens/cartalidia.png",
-            nome: "Lidia",
-            imagem: "../assets/imagens/Iara.png",
-            texto: "A Iara foi embora e eu tô sem tempo, aquela louca do quarto 096 fugiu de novo!"
-        },
-
-        {
-            nome: "Amélia",
-            imagem: "../assets/imagens/personagem.png",
-            texto: "Preciso organizar todas essas pistas e descobrir o que fazer agora."
-        }
-
-    ];
-
-    // OCULTAR O DIÁLOGO ATUAL
-    interfaceDialogo.style.display = "none";
-
-    dialogoAtivo = false;
+function reproduzirSonsAntesDialogo() {
 
     const efeitosAtivos =
         localStorage.getItem("efeitosAtivos") !== "false";
 
-
-    // INICIAR DIÁLOGO COM LIDIA
-    function iniciarDialogoLidia() {
-
-        iniciarDialogoPersonalizado(falasPistas);
-
-    }
-
-
     if (!efeitosAtivos) {
 
-        iniciarDialogoLidia();
+        iniciarDialogo();
 
         return;
 
     }
 
+    interfaceDialogo.style.display = "none";
 
-    // REPRODUZIR UM ÁUDIO E AGUARDAR SEU TÉRMINO
+    dialogoAtivo = false;
+
+
+    // REPRODUZIR ÁUDIO
     function reproduzirAudio(caminho, aoTerminar) {
 
         const som = new Audio(caminho);
 
         som.preload = "auto";
-
         som.volume = 1;
 
         let audioFinalizado = false;
@@ -1785,7 +1398,6 @@ function iniciarDialogoPistas() {
             audioFinalizado = true;
 
             som.removeEventListener("ended", finalizarAudio);
-
             som.removeEventListener("error", finalizarAudio);
 
             aoTerminar();
@@ -1821,15 +1433,18 @@ function iniciarDialogoPistas() {
     }
 
 
+    // PRIMEIRO: PORTA
     reproduzirAudio(
         "../assets/audio/porta.mp3",
         function() {
 
+            // SEGUNDO: PASSOS
             reproduzirAudio(
                 "../assets/audio/passos.mp3",
                 function() {
 
-                    iniciarDialogoLidia();
+                    // TERCEIRO: DIÁLOGO
+                    iniciarDialogo();
 
                 }
             );
@@ -1853,7 +1468,7 @@ window.addEventListener("load", function() {
 
     setTimeout(function() {
 
-        iniciarDialogo();
+        reproduzirSonsAntesDialogo();
 
     }, duracaoFade);
 

@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -36,22 +35,21 @@ body {
     background-size: 100% 100%;
     overflow: hidden;
 }
-/* CASSANDRA */
+
 .cassandra {
     position: absolute;
-    left: 0;
-    bottom: 0;
+    left: 31%;
+    bottom: 220px;
     height: 120%;
     max-width: 100%;
     object-fit: contain;
     object-position: bottom;
-    transform: scale(0.5);
+    transform: scale(0.42);
     transform-origin: bottom left;
     filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.6));
     pointer-events: none;
     z-index: 2;
 }
-
 /* APARELHO DE PRESSÃO CLICÁVEL */
 .pressao {
     position: absolute;
