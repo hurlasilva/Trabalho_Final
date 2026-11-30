@@ -1,0 +1,505 @@
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background-color: #000;
+
+    color: white;
+    font-family: Georgia, serif;
+}
+
+
+/* ==========================================
+   CENÁRIO
+========================================== */
+
+#cenario {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background-color: #000;
+
+    z-index: 1;
+}
+
+
+/* IMAGEM DE FUNDO */
+
+.imagem-fundo {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: block;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* CABEÇALHO */
+
+.inventario-cabecalho {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px;
+
+    background: rgba(35, 35, 35, 0.95);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+#contadorInventario {
+    color: #c7b6a1;
+
+    letter-spacing: 0;
+}
+
+
+/* CONTEÚDO */
+
+.inventario-conteudo {
+    padding: 12px;
+}
+
+.lista-itens-inventario {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    min-height: 55px;
+}
+
+.descricao-item-inventario {
+    margin-top: 10px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: #ccc;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   INTERFACE DE DIÁLOGO
+   ESCONDIDA ATÉ SER UTILIZADA
+========================================== */
+
+.interface-dialogo {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    display: none;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 30px 5%;
+}
+
+.imagem-personagem {
+    position: absolute;
+
+    left: 8%;
+    bottom: 0;
+
+    max-height: 75%;
+    max-width: 30%;
+
+    object-fit: contain;
+}
+
+.caixa-dialogo {
+    position: relative;
+
+    z-index: 2;
+
+    width: 75%;
+    min-height: 150px;
+
+    padding: 25px;
+
+    background: rgba(10, 10, 10, 0.94);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 10px;
+}
+
+.nome-personagem {
+    margin-bottom: 15px;
+
+    color: #d7c2a5;
+
+    font-size: 18px;
+
+    letter-spacing: 2px;
+}
+
+.texto-dialogo {
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+.indicador-dialogo {
+    margin-top: 15px;
+
+    text-align: right;
+
+    font-size: 11px;
+
+    color: #aaa;
+}
+
+
+/* ==========================================
+   BOTÃO PARA CONTINUAR DIÁLOGO
+========================================== */
+
+.botao-proximo-inventario {
+    position: fixed;
+
+    z-index: 110;
+
+    left: 50%;
+    bottom: 25px;
+
+    transform: translateX(-50%);
+
+    padding: 14px 25px;
+
+    background: #29231f;
+
+    color: white;
+
+    border: 1px solid #b9a48b;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    letter-spacing: 1px;
+}
+
+.botao-proximo-inventario:hover {
+    background: #514236;
+}
+
+
+/* ==========================================
+   NOTIFICAÇÃO DE ITEM
+========================================== */
+
+.notificacao-item-inventario {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.fundo-notificacao-item {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.conteudo-notificacao-item {
+    position: relative;
+
+    z-index: 2;
+
+    width: 400px;
+    max-width: 90%;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: #171513;
+
+    border: 1px solid #a18c70;
+
+    border-radius: 10px;
+}
+
+.titulo-notificacao-item {
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    color: #d7c2a5;
+}
+
+.imagem-notificacao-item {
+    width: 130px;
+    height: 130px;
+
+    margin: 20px auto;
+}
+
+.imagem-notificacao-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.conteudo-notificacao-item h2 {
+    margin-bottom: 12px;
+
+    font-size: 20px;
+}
+
+.conteudo-notificacao-item p {
+    line-height: 1.5;
+}
+
+.conteudo-notificacao-item button {
+    margin-top: 25px;
+
+    padding: 12px 25px;
+
+    background: #40352c;
+
+    color: white;
+
+    border: 1px solid #a18c70;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   VISUALIZAÇÃO DE OBJETOS
+========================================== */
+
+.visualizacao-item-inventario {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 210;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.fundo-visualizacao-item {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.conteudo-visualizacao-item {
+    position: relative;
+
+    z-index: 2;
+
+    width: 450px;
+    max-width: 90%;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: #171513;
+
+    border: 1px solid #a18c70;
+
+    border-radius: 10px;
+}
+
+.fechar-visualizacao-item {
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    background: transparent;
+
+    border: none;
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.titulo-visualizacao-item {
+    color: #d7c2a5;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+}
+
+.imagem-visualizacao-item {
+    width: 200px;
+    height: 180px;
+
+    margin: 20px auto;
+}
+
+.imagem-visualizacao-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.conteudo-visualizacao-item h2 {
+    margin-bottom: 12px;
+}
+
+.conteudo-visualizacao-item p {
+    line-height: 1.5;
+}
+
+.botao-fechar-objeto {
+    margin-top: 25px;
+
+    padding: 12px 20px;
+
+    background: #40352c;
+
+    color: white;
+
+    border: 1px solid #a18c70;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   TRANSIÇÃO DE ENTRADA
+========================================== */
+
+html.fade-in-historia body {
+    animation: entradaCena 1.2s ease forwards;
+}
+
+@keyframes entradaCena {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .inventario-jogador {
+        right: 10px;
+        bottom: 10px;
+
+        width: 240px;
+    }
+
+    .interface-dialogo {
+        padding: 15px;
+    }
+
+    .caixa-dialogo {
+        width: 100%;
+
+        padding: 18px;
+    }
+
+    .imagem-personagem {
+        max-height: 45%;
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE PARA TELAS PEQUENAS
+========================================== */
+
+@media (max-height: 600px) {
+
+    .inventario-jogador {
+        max-height: 45vh;
+        overflow-y: auto;
+    }
+
+}
+
+/* ==========================================
+   PENSAMENTOS DE AMÉLIA
+========================================== */
+
+#textoPensamento {
+    font-style: italic;
+
+    color: #e0d8d0;
+
+    line-height: 1.8;
+}

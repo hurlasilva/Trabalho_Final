@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Santa Glória - Quarto 156</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/inventario.css">
+    <link rel="stylesheet" href="../css/quarto156.css">
+
+    <!-- TRANSIÇÃO DE ENTRADA -->
+    <script>
+        if (new URLSearchParams(window.location.search).get("fadein") === "1") {
+            document.documentElement.classList.add("fade-in-historia");
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         MÚSICA DE FUNDO
+    ====================================== -->
+
+    <audio id="musicaFundo" loop>
+        <source src="../assets/audio/audio.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- =====================================
+         CENÁRIO
+    ====================================== -->
+
+    <main id="cenario">
+
+        <!-- IMAGEM DE FUNDO -->
+        <img
+            src="../assets/imagens/qua_156.png"
+            alt="Interior do quarto 156"
+            class="imagem-fundo">
+
+    </main>
+
+
+    <!-- =====================================
+         INTERFACE DE DIÁLOGO
+    ====================================== -->
+
+    <div id="interfaceDialogo" class="interface-dialogo">
+
+        <img
+            src=""
+            alt=""
+            id="imagemPersonagem"
+            class="imagem-personagem">
+
+        <div class="caixa-dialogo">
+
+            <div class="nome-personagem">
+                Personagem
+            </div>
+
+            <div class="texto-dialogo" id="textoPensamento"></div>
+
+            <div class="indicador-dialogo">
+                Clique ou pressione ENTER para continuar ▼
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         INVENTÁRIO
+    ====================================== -->
+
+    <div id="inventarioJogador" class="inventario-jogador">
+
+        <div class="inventario-cabecalho">
+
+            <span>INVENTÁRIO</span>
+
+            <span id="contadorInventario">0 itens</span>
+
+        </div>
+
+        <div class="inventario-conteudo">
+
+            <div
+                id="listaItensInventario"
+                class="lista-itens-inventario">
+            </div>
+
+            <p
+                id="descricaoItemInventario"
+                class="descricao-item-inventario">
+
+                Selecione um item para visualizar sua descrição.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         BOTÃO PARA RETOMAR DIÁLOGO
+    ====================================== -->
+
+    <button
+        type="button"
+        id="botaoContinuarInventario"
+        class="botao-proximo-inventario"
+        style="display: none;">
+
+        CONTINUAR DIÁLOGO
+
+    </button>
+
+
+    <!-- =====================================
+         NOTIFICAÇÃO DE ITEM ADICIONADO
+    ====================================== -->
+
+    <div
+        id="notificacaoItemInventario"
+        class="notificacao-item-inventario">
+
+        <div class="fundo-notificacao-item"></div>
+
+        <div class="conteudo-notificacao-item">
+
+            <p class="titulo-notificacao-item">
+                ITEM ADICIONADO AO INVENTÁRIO
+            </p>
+
+            <div class="imagem-notificacao-item">
+
+                <img id="imagemNotificacaoItem" src="" alt="">
+
+            </div>
+
+            <h2 id="nomeNotificacaoItem"></h2>
+
+            <p id="descricaoNotificacaoItem"></p>
+
+            <button type="button" id="botaoFecharNotificacao">
+                CONTINUAR
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         VISUALIZAÇÃO DE OBJETOS
+    ====================================== -->
+
+    <div
+        id="visualizacaoItemInventario"
+        class="visualizacao-item-inventario">
+
+        <div class="fundo-visualizacao-item"></div>
+
+        <div class="conteudo-visualizacao-item">
+
+            <button
+                type="button"
+                class="fechar-visualizacao-item"
+                id="botaoFecharVisualizacao"
+                aria-label="Fechar objeto">
+
+                ×
+
+            </button>
+
+            <p class="titulo-visualizacao-item">
+                OBJETO ENCONTRADO
+            </p>
+
+            <div class="imagem-visualizacao-item">
+
+                <img id="imagemObjetoInventario" src="" alt="">
+
+            </div>
+
+            <h2 id="nomeObjetoInventario"></h2>
+
+            <p id="descricaoObjetoInventario"></p>
+
+            <button
+                type="button"
+                class="botao-fechar-objeto"
+                id="botaoRemoverObjeto">
+
+                RETIRAR DO INVENTÁRIO
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="../js/sistemas/musica.js"></script>
+    <script src="../js/sistemas/configuracoes.js"></script>
+    <script src="../js/sistemas/inventario.js"></script>
+    <script src="../js/historia/quarto156.js"></script>
+
+</body>
+</html>

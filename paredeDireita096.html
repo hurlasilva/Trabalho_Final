@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Santa Glória - Parede Direita</title>
+
+    <link rel="stylesheet" href="../css/paredeDireita096.css">
+</head>
+
+<body>
+
+    <main class="cenario">
+
+        <img
+            src="../assets/imagens/corredor/paredeDireita.png"
+            alt="Parede direita do corredor"
+            class="imagem-fundo"
+        >
+
+        <!-- PORTA ESQUERDA -->
+        <button
+            class="area-porta porta-esquerda"
+            onclick="abrirPortaEsquerda()"
+            aria-label="Interagir com a porta esquerda"
+        ></button>
+
+        <!-- PORTA DIREITA -->
+        <button
+            class="area-porta porta-direita"
+            onclick="abrirPortaDireita()"
+            aria-label="Interagir com a porta direita"
+        ></button>
+
+        <!-- VOLTAR AO CORREDOR -->
+        <button
+            class="botao-voltar"
+            onclick="voltarCorredor()"
+            aria-label="Voltar ao corredor"
+        >
+            ↩
+        </button>
+
+    </main>
+
+    <!-- MÚSICA -->
+    <audio id="musicaFundo" loop>
+        <source src="../assets/audio/audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SOM DA PORTA TRANCADA -->
+    <audio id="somPortaTrancada" preload="auto">
+        <source src="../assets/audio/portaTrancada.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SOM DA PORTA ABRINDO -->
+    <audio id="somPortaAbrindo" preload="auto">
+        <source src="../assets/audio/porta.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SOM DOS PASSOS -->
+    <audio id="somPassos" preload="auto">
+        <source src="../assets/audio/passos.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SISTEMAS -->
+    <script src="../js/sistemas/progresso.js"></script>
+    <script src="../js/sistemas/musica.js"></script>
+    <script src="../js/sistemas/configuracoes.js"></script>
+
+    <script>
+
+        /* =====================================
+           CONTROLE DA CENA
+        ===================================== */
+
+        let transicaoIniciada = false;
+
+        /* =====================================
+           REGISTRAR VISITA
+        ===================================== */
+
+        marcarCenaVisitada("paredeDireita096");
+
+        /* =====================================
+           REPRODUZIR ÁUDIO ATÉ O FINAL
+        ===================================== */
+
+        function reproduzirAudio(audio) {
+
+            return new Promise((resolve) => {
+
+                if (!audio) {
+                    resolve();
+                    return;
+                }
+
+                audio.currentTime = 0;
+
+                audio.onended = () => resolve();
+
+                audio.onerror = () => resolve();
+
+                audio.play().catch(erro => {
+
+                    console.error("Erro ao reproduzir áudio:", erro);
+
+                    resolve();
+
+                });
+
+            });
+
+        }
+
+        /* =====================================
+           VOLTAR AO CORREDOR
+        ===================================== */
+
+        function voltarCorredor() {
+
+            marcarCenaVisitada("corredor1_2");
+
+            window.location.href = "corredor1_2.html";
+
+        }
+
+        /* =====================================
+           PORTA ESQUERDA
+           PORTA + PASSOS + NOVA CENA
+        ===================================== */
+
+        async function abrirPortaEsquerda() {
+
+            if (transicaoIniciada) return;
+
+            // VERIFICAR SE A CENA JÁ FOI CONCLUÍDA
+            if (lerEstadoCena("cenario096").portaEsquerdaConcluida) {
+
+                window.location.href = "cenario096.html?fadein=1";
+
+                return;
+
+            }
+
+            transicaoIniciada = true;
+
+            // IMPEDIR NOVOS CLIQUES
+            document.querySelectorAll(".area-porta").forEach(botao => {
+
+                botao.disabled = true;
+
+            });
+
+            // REGISTRAR QUE A TRANSIÇÃO FOI INICIADA
+            salvarEstadoCena("cenario096", {
+
+                transicaoPortaIniciada: true
+
+            });
+
+            // COBRIR IMEDIATAMENTE A CENA COM PRETO
+            document.body.classList.add("transicao-saida");
+
+            // PRIMEIRO: SOM DA PORTA ABRINDO
+            const somPorta = document.getElementById("somPortaAbrindo");
+
+            await reproduzirAudio(somPorta);
+
+            // SEGUNDO: SOM DOS PASSOS
+            const somPassos = document.getElementById("somPassos");
+
+            await reproduzirAudio(somPassos);
+
+            // REGISTRAR A CONCLUSÃO DA TRANSIÇÃO
+            salvarEstadoCena("cenario096", {
+
+                portaEsquerdaConcluida: true,
+
+                transicaoPortaIniciada: false
+
+            });
+
+            marcarCenaVisitada("cenario096");
+
+            // TERCEIRO: ABRIR A NOVA CENA
+            window.location.href = "cenario096.html?fadein=1";
+
+        }
+
+        /* =====================================
+           PORTA direita
+           PORTA TRANCADA
+        ===================================== */
+
+        function abrirPortaDireita() {
+
+    if (transicaoIniciada) return;
+
+    const somTrancada = document.getElementById("somPortaTrancada");
+
+    if (!somTrancada) return;
+
+    somTrancada.currentTime = 0;
+
+    somTrancada.play().catch(erro => {
+
+        console.error("Erro ao reproduzir som da porta:", erro);
+
+    });
+
+}
+
+    </script>
+
+</body>
+</html>

@@ -8,7 +8,6 @@
 
     <title>Santa Glória - Nova Cena</title>
 
-    <!-- CSS DA CENA -->
     <link rel="stylesheet" href="../css/porta.css">
     <link rel="stylesheet" href="../css/inventario.css">
 </head>
@@ -20,313 +19,119 @@
     Seu navegador não suporta o elemento de áudio.
 </audio>
 
-    <!-- =====================================
-        CENÁRIO PRINCIPAL
-        ===================================== -->
+<main id="cenarioPorta">
 
-    <main id="cenarioPorta">
-        
+    <!-- QUADRO CLICÁVEL -->
+    <button
+        type="button"
+        class="elemento-clicavel quadro"
+        onclick="abrirZoomQuadro()"
+        aria-label="Examinar quadro de avisos">
 
-        <!-- QUADRO CLICÁVEL -->
-        <button
-            type="button"
-            class="elemento-clicavel quadro"
-            onclick="abrirZoomQuadro()"
-            aria-label="Examinar quadro de avisos">
+        <img src="../assets/imagens/quadro.png" alt="" draggable="false">
 
-            <img
-                src="../assets/imagens/quadro.png"
-                alt=""
-                draggable="false">
-
-        </button>
+    </button>
 
 
-        <!-- =====================================
-             APROXIMAÇÃO DO QUADRO
-             ===================================== -->
+    <!-- ZOOM DO QUADRO -->
+    <div id="zoomQuadro" class="zoom-quadro">
 
-        <div id="zoomQuadro" class="zoom-quadro">
+        <div class="fundo-zoom" onclick="fecharZoomQuadro()"></div>
 
-            <div
-                class="fundo-zoom"
+        <div class="conteudo-zoom">
+
+            <button
+                type="button"
+                class="fechar-zoom"
                 onclick="fecharZoomQuadro()">
-            </div>
+                ×
+            </button>
 
-            <div class="conteudo-zoom">
-
-                <button
-                    type="button"
-                    class="fechar-zoom"
-                    onclick="fecharZoomQuadro()">
-                    ×
-                </button>
-
-                <img
-                    src="../assets/imagens/qua.zoom.png"
-                    alt="Quadro ampliado">
-
-            </div>
+            <img src="../assets/imagens/qua.zoom.png" alt="Quadro ampliado">
 
         </div>
 
-
-        <!-- =====================================
-             ARMÁRIOS CLICÁVEIS
-             ===================================== -->
-
-        <button
-            type="button"
-            class="elemento-clicavel armarios"
-            onclick="abrirCadeado()"
-            aria-label="Examinar armários">
-
-            <img
-                src="../assets/imagens/armarios.png"
-                alt="Armários"
-                draggable="false">
-
-        </button>
+    </div>
 
 
-        <!-- =====================================
-             PRANCHETA CLICÁVEL
-             ===================================== -->
+    <!-- ARMÁRIOS CLICÁVEIS -->
+    <button
+        type="button"
+        class="elemento-clicavel armarios"
+        onclick="abrirCadeado()"
+        aria-label="Examinar armários">
 
-        <button
-            type="button"
-            class="elemento-clicavel prancheta"
-            onclick="abrirZoomPrancheta()"
-            aria-label="Examinar prancheta">
+        <img src="../assets/imagens/armarios.png" alt="Armários" draggable="false">
 
-            <img
-                src="../assets/imagens/prancheta.png"
-                alt="Prancheta"
-                draggable="false">
-
-        </button>
+    </button>
 
 
-        <!-- =====================================
-             ZOOM DA PRANCHETA
-             ===================================== -->
+    <!-- CADEADO NUMÉRICO DO ARMÁRIO -->
+    <div id="cadeadoArmario" class="cadeado-armario">
 
-        <div id="zoomPrancheta" class="zoom-quadro">
+        <div class="fundo-cadeado" onclick="fecharCadeado()"></div>
 
-            <div
-                class="fundo-zoom"
-                onclick="fecharZoomPrancheta()">
-            </div>
+        <div class="conteudo-cadeado">
 
-            <div class="conteudo-zoom">
-
-                <button
-                    type="button"
-                    class="fechar-zoom"
-                    onclick="fecharZoomPrancheta()">
-                    ×
-                </button>
-
-                <img
-                    src="../assets/imagens/prancheta.png"
-                    alt="Prancheta ampliada">
-
-            </div>
-
-        </div>
-
-
-        <!-- =====================================
-             CADEADO DO ARMÁRIO
-             ===================================== -->
-
-        <div id="cadeadoArmario" class="cadeado-armario">
-
-            <div
-                class="fundo-cadeado"
+            <button
+                type="button"
+                class="fechar-cadeado"
                 onclick="fecharCadeado()">
-            </div>
+                ×
+            </button>
 
-            <div class="conteudo-cadeado">
+            <h2>Cadeado do Armário</h2>
 
-                <button
-                    type="button"
-                    class="fechar-cadeado"
-                    onclick="fecharCadeado()">
-                    ×
-                </button>
+            <p>Insira a senha de quatro números.</p>
 
-                <h2>Cadeado do Armário</h2>
+            <div class="roletas">
 
-                <p>Insira a senha de quatro números.</p>
-
-
-                <!-- ROLETA DOS NÚMEROS -->
-
-                <div class="roletas">
-
-                    <!-- PRIMEIRO NÚMERO -->
-                    <div class="roleta">
-
-                        <button
-                            type="button"
-                            onclick="girarNumero(0, -1)">
-                            ▲
-                        </button>
-
-                        <span id="numero0">0</span>
-
-                        <button
-                            type="button"
-                            onclick="girarNumero(0, 1)">
-                            ▼
-                        </button>
-
-                    </div>
-
-
-                    <!-- SEGUNDO NÚMERO -->
-                    <div class="roleta">
-
-                        <button
-                            type="button"
-                            onclick="girarNumero(1, -1)">
-                            ▲
-                        </button>
-
-                        <span id="numero1">0</span>
-
-                        <button
-                            type="button"
-                            onclick="girarNumero(1, 1)">
-                            ▼
-                        </button>
-
-                    </div>
-
-
-                    <!-- TERCEIRO NÚMERO -->
-                    <div class="roleta">
-
-                        <button
-                            type="button"
-                            onclick="girarNumero(2, -1)">
-                            ▲
-                        </button>
-
-                        <span id="numero2">0</span>
-
-                        <button
-                            type="button"
-                            onclick="girarNumero(2, 1)">
-                            ▼
-                        </button>
-
-                    </div>
-
-
-                    <!-- QUARTO NÚMERO -->
-                    <div class="roleta">
-
-                        <button
-                            type="button"
-                            onclick="girarNumero(3, -1)">
-                            ▲
-                        </button>
-
-                        <span id="numero3">0</span>
-
-                        <button
-                            type="button"
-                            onclick="girarNumero(3, 1)">
-                            ▼
-                        </button>
-
-                    </div>
-
+                <div class="roleta">
+                    <button type="button" onclick="girarNumero(0, -1)">▲</button>
+                    <span id="numero0">0</span>
+                    <button type="button" onclick="girarNumero(0, 1)">▼</button>
                 </div>
 
+                <div class="roleta">
+                    <button type="button" onclick="girarNumero(1, -1)">▲</button>
+                    <span id="numero1">0</span>
+                    <button type="button" onclick="girarNumero(1, 1)">▼</button>
+                </div>
 
-                <!-- CONFIRMAR SENHA -->
+                <div class="roleta">
+                    <button type="button" onclick="girarNumero(2, -1)">▲</button>
+                    <span id="numero2">0</span>
+                    <button type="button" onclick="girarNumero(2, 1)">▼</button>
+                </div>
 
-                <button
-                    type="button"
-                    class="confirmar-senha"
-                    onclick="verificarSenha()">
-
-                    Confirmar
-
-                </button>
-
-
-                <!-- MENSAGEM DO CADEADO -->
-
-                <p id="mensagemCadeado"></p>
-
-
-                <!-- =====================================
-                     ITEM DISPONÍVEL NO ARMÁRIO
-                     ===================================== -->
-
-                <div
-                    id="recompensaArmario"
-                    class="recompensa-armario">
-
-                    <p>O armário foi destrancado!</p>
-
-                    <button
-                        type="button"
-                        class="botao-recolher"
-                        onclick="recolherItem()">
-
-                        <span>➜</span>
-
-                        <small>RECOLHER ITEM</small>
-
-                    </button>
-
+                <div class="roleta">
+                    <button type="button" onclick="girarNumero(3, -1)">▲</button>
+                    <span id="numero3">0</span>
+                    <button type="button" onclick="girarNumero(3, 1)">▼</button>
                 </div>
 
             </div>
 
-        </div>
+            <button
+                type="button"
+                class="confirmar-senha"
+                onclick="verificarSenha()">
+                Confirmar
+            </button>
 
+            <p id="mensagemCadeado"></p>
 
-        <!-- =====================================
-             TELA DE ITEM ADQUIRIDO
-             ===================================== -->
+            <div id="recompensaArmario" class="recompensa-armario">
 
-        <div id="itemAdquirido" class="item-adquirido">
-
-            <div class="fundo-item"></div>
-
-            <div class="conteudo-item">
-
-                <p class="titulo-item">
-                    ITEM ADQUIRIDO
-                </p>
-
-                <div class="imagem-item">
-
-                    <img
-                        src="../assets/imagens/uniforme.png"
-                        alt="Uniforme encontrado">
-
-                </div>
-
-                <h2 id="nomeItem">
-                    Uniforme escolar
-                </h2>
-
-                <p class="descricao-item">
-                    Você encontrou um novo uniforme!
-                </p>
+                <p>O armário foi destrancado!</p>
 
                 <button
                     type="button"
-                    onclick="fecharItemAdquirido()">
+                    class="botao-recolher"
+                    onclick="recolherItem()">
 
-                    CONTINUAR
+                    <span>➜</span>
+                    <small>RECOLHER ITEM</small>
 
                 </button>
 
@@ -334,143 +139,392 @@
 
         </div>
 
-    </main>
+    </div>
 
 
-    <!-- =====================================
-         DIÁLOGO E ESCOLHA DA PERSONAGEM
-         ===================================== -->
-
-    <div
-        id="interfaceDialogo"
-        class="interface-dialogo"
-        data-pular-dialogo-inicial="true">
-
-
-        <!-- IMAGEM LATERAL DA PERSONAGEM -->
+    <!-- BAÚ CLICÁVEL -->
+    <button
+        type="button"
+        class="elemento-clicavel bau"
+        onclick="abrirBau()"
+        aria-label="Examinar baú">
 
         <img
-            id="imagemPersonagem"
-            class="imagem-personagem"
-            src="../assets/imagens/personagem.png"
-            alt="Amélia">
+            id="imagemBau"
+            src="../assets/imagens/bau.png"
+            alt="Baú fechado"
+            draggable="false">
+
+    </button>
 
 
-        <!-- CAIXA DE DIÁLOGO -->
+    <!-- CADEADO DO BAÚ - CONSTELAÇÕES -->
+    <div id="cadeadoBau" class="cadeado-bau">
 
-        <div class="caixa-dialogo">
+        <div class="fundo-cadeado-bau" onclick="fecharBau()"></div>
 
-            <div class="nome-personagem"></div>
+        <div class="conteudo-cadeado-bau">
 
-            <p class="texto-dialogo"></p>
+            <button
+                type="button"
+                class="fechar-cadeado-bau"
+                onclick="fecharBau()">
+                ×
+            </button>
 
+            <div class="combinacao-constelacoes">
 
-            <!-- OPÇÕES DE ESCOLHA -->
+                <div
+                    class="slot-constelacao"
+                    data-slot="0"
+                    ondragover="permitirSoltar(event)"
+                    ondrop="soltarConstelacao(event, 0)">
 
-            <div
-                id="opcoesDialogo"
-                class="opcoes-dialogo">
+                    <span>1ª POSIÇÃO</span>
 
-                <button
-                    type="button"
-                    onclick="escolherUniforme(0)"> Acho que devo experimentar este uniforme. </button>
+                    <div class="area-imagem-slot">
+                        <span class="texto-slot">Arraste aqui</span>
+                    </div>
 
-                <button
-                    type="button"
-                    onclick="escolherUniforme(1)"> Finalmente, algo que pode me ajudar a passar despercebida. </button>
+                </div>
+
+                <div
+                    class="slot-constelacao"
+                    data-slot="1"
+                    ondragover="permitirSoltar(event)"
+                    ondrop="soltarConstelacao(event, 1)">
+
+                    <span>2ª POSIÇÃO</span>
+
+                    <div class="area-imagem-slot">
+                        <span class="texto-slot">Arraste aqui</span>
+                    </div>
+
+                </div>
+
+                <div
+                    class="slot-constelacao"
+                    data-slot="2"
+                    ondragover="permitirSoltar(event)"
+                    ondrop="soltarConstelacao(event, 2)">
+
+                    <span>3ª POSIÇÃO</span>
+
+                    <div class="area-imagem-slot">
+                        <span class="texto-slot">Arraste aqui</span>
+                    </div>
+
+                </div>
 
             </div>
+
+            <div
+                id="constelacoesDisponiveis"
+                class="constelacoes-disponiveis"
+                ondragover="permitirSoltar(event)"
+                ondrop="devolverConstelacao(event)">
+            </div>
+
+            <button
+                type="button"
+                class="confirmar-constelacoes"
+                onclick="verificarCombinacaoBau()">
+                Desbloquear baú
+            </button>
+
+            <p id="mensagemBau"></p>
+
         </div>
+
     </div>
 
-    <!-- =====================================
-        APRESENTAÇÃO DA PERSONAGEM COM UNIFORME
-        ===================================== -->
 
-    <div
-        id="apresentacaoUniforme"
-        class="apresentacao-uniforme">
+    <!-- JANELA DO BAÚ ABERTO -->
+    <div id="janelaBauAberto" class="janela-bau-aberto">
 
-        <div class="fundo-apresentacao"></div>
-        <div class="conteudo-apresentacao">
+        <div class="fundo-janela-bau" onclick="fecharJanelaBau()"></div>
 
-            <p class="titulo-apresentacao">
-                NOVO VISUAL
-            </p>
+        <div class="conteudo-bau-aberto">
+
+            <button
+                type="button"
+                class="fechar-janela-bau"
+                onclick="fecharJanelaBau()">
+                ×
+            </button>
 
             <img
-                src="../assets/imagens/personagem.png"
-                alt="Amélia usando o uniforme"
-                class="personagem-uniforme">
+                src="../assets/imagens/bauaberto.png"
+                alt="Baú aberto"
+                class="imagem-bau-aberto">
 
-            <h2> Uniforme adquirido </h2>
+            <!-- POÇÃO -->
+            <button
+                type="button"
+                id="pocaoBau"
+                class="pocao-bau item-bau"
+                onclick="recolherPocao()"
+                aria-label="Recolher poção">
 
-            <p>
-                Amélia agora está vestindo seu novo uniforme.
-            </p>
+                <img src="../assets/imagens/pocao.png" alt="Poção">
 
-            <button onclick="fecharApresentacaoUniforme(event)"> Continuar </button>
+            </button>
+
+            <!-- CHAVE SOLITÁRIA -->
+            <button
+                type="button"
+                id="chaveSolitariaBau"
+                class="chave-solitaria-bau item-bau"
+                onclick="recolherChaveSolitaria()"
+                aria-label="Recolher chave solitária">
+
+                <img
+                    src="../assets/imagens/chavesolitaria.png"
+                    alt="Chave solitária">
+
+            </button>
+
+            <!-- PAPEL DO BAÚ -->
+            <button
+                type="button"
+                id="papelBau"
+                class="papel-bau item-bau"
+                onclick="recolherPapelBau()"
+                aria-label="Recolher papel">
+
+                <img
+                    src="../assets/imagens/papelbau.png"
+                    alt="Papel do baú">
+
+            </button>
+
+            <p id="mensagemPocaoBau" class="mensagem-pocao-bau"></p>
 
         </div>
+
     </div>
 
 
-    <!-- =====================================
-    INVENTÁRIO DA PERSONAGEM
-    ===================================== -->
+    <!-- PRANCHETA CLICÁVEL -->
+    <button
+        type="button"
+        class="elemento-clicavel prancheta"
+        onclick="abrirZoomPrancheta()"
+        aria-label="Examinar prancheta">
 
+        <img src="../assets/imagens/prancheta.png" alt="Prancheta" draggable="false">
+
+    </button>
+
+
+    <!-- ZOOM DA PRANCHETA -->
+    <div id="zoomPrancheta" class="zoom-quadro">
+
+        <div class="fundo-zoom" onclick="fecharZoomPrancheta()"></div>
+
+        <div class="conteudo-zoom">
+
+            <button
+                type="button"
+                class="fechar-zoom"
+                onclick="fecharZoomPrancheta()">
+                ×
+            </button>
+
+            <img src="../assets/imagens/prancheta.png" alt="Prancheta ampliada">
+
+        </div>
+
+    </div>
+
+
+    <!-- TELA DE ITEM ADQUIRIDO -->
+    <div id="itemAdquirido" class="item-adquirido">
+
+        <div class="fundo-item"></div>
+
+        <div class="conteudo-item">
+
+            <p class="titulo-item">ITEM ADQUIRIDO</p>
+
+            <div class="imagem-item">
+
+                <img
+                    id="imagemItemAdquirido"
+                    src="../assets/imagens/pocao.png"
+                    alt="Item encontrado">
+
+            </div>
+
+            <h2 id="nomeItem">Item adquirido</h2>
+
+            <p id="descricaoItemAdquirido" class="descricao-item"></p>
+
+            <button
+                type="button"
+                onclick="fecharItemAdquirido()">
+                CONTINUAR
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- DIÁLOGO DA PERSONAGEM -->
+<div
+    id="interfaceDialogo"
+    class="interface-dialogo"
+    data-pular-dialogo-inicial="true">
+
+    <img
+        id="imagemPersonagem"
+        class="imagem-personagem"
+        src="../assets/imagens/personagem.png"
+        alt="Amélia">
+
+    <div class="caixa-dialogo">
+
+        <div class="nome-personagem"></div>
+
+        <p class="texto-dialogo"></p>
+
+        <div id="opcoesDialogo" class="opcoes-dialogo">
+
+            <button type="button" onclick="escolherUniforme(0)">
+                Acho que devo experimentar este uniforme.
+            </button>
+
+            <button type="button" onclick="escolherUniforme(1)">
+                Finalmente, algo que pode me ajudar a passar despercebida.
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- APRESENTAÇÃO DA PERSONAGEM -->
+<div id="apresentacaoUniforme" class="apresentacao-uniforme">
+
+    <div class="fundo-apresentacao"></div>
+
+    <div class="conteudo-apresentacao">
+
+        <p class="titulo-apresentacao">NOVO VISUAL</p>
+
+        <img
+            src="../assets/imagens/personagem.png"
+            alt="Amélia usando o uniforme"
+            class="personagem-uniforme">
+
+        <h2>Uniforme adquirido</h2>
+
+        <p>Amélia agora está vestindo seu novo uniforme.</p>
+
+        <button onclick="fecharApresentacaoUniforme(event)">
+            Continuar
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- INVENTÁRIO -->
 <div id="inventarioJogador" class="inventario-jogador">
 
     <div class="inventario-cabecalho">
 
         <span>INVENTÁRIO</span>
-
         <span id="contadorInventario">0 itens</span>
 
     </div>
 
     <div class="inventario-conteudo">
 
-        <div
-            id="listaItensInventario"
-            class="lista-itens-inventario">
-        </div>
+        <div id="listaItensInventario" class="lista-itens-inventario"></div>
 
-        <p
-            id="descricaoItemInventario"
-            class="descricao-item-inventario">
-
+        <p id="descricaoItemInventario" class="descricao-item-inventario">
             Selecione um item para visualizar sua descrição.
-
         </p>
 
     </div>
 
 </div>
 
-<!-- =====================================
-     TRANSIÇÃO PARA A PRÓXIMA CENA
-===================================== -->
 
+<!-- BOTÃO PARA VOLTAR AO CORREDOR -->
+<button
+    class="botao-voltar-corredor"
+    onclick="voltarCorredor()"
+    aria-label="Voltar ao corredor">
+    ➜
+</button>
+
+
+<!-- TRANSIÇÃO DE CENA -->
 <div id="transicaoCena"></div>
 
-<!-- SOM DOS PASSOS -->
 
+<!-- SOM DOS PASSOS -->
 <audio id="somPassos" preload="auto">
     <source src="../assets/audio/passos.mp3" type="audio/mpeg">
 </audio>
 
-    <!-- =====================================
-        JAVASCRIPT
-        ===================================== -->
 
-    <!-- SISTEMA DE DIÁLOGOS -->
-    <script src="../js/sistemas/musica.js"></script>
-    <script src="../js/sistemas/configuracoes.js"></script>
-    <script src="../js/historia/dialogo2.js"></script>
-    <script src="../js/sistemas/inventario.js"></script>
-    <script src="../js/historia/porta.js"></script>
+<!-- VISUALIZAÇÃO DO ITEM DO INVENTÁRIO -->
+<div id="visualizacaoItemInventario" class="visualizacao-item-inventario">
+
+    <div
+        class="fundo-visualizacao-item"
+        onclick="fecharVisualizacaoItem()">
+    </div>
+
+    <div class="conteudo-visualizacao-item">
+
+        <button
+            type="button"
+            class="fechar-visualizacao-item"
+            onclick="fecharVisualizacaoItem()">
+            ×
+        </button>
+
+        <p class="titulo-visualizacao-item">OBJETO ENCONTRADO</p>
+
+        <div class="imagem-visualizacao-item">
+
+            <img id="imagemObjetoInventario" src="" alt="">
+
+        </div>
+
+        <h2 id="nomeObjetoInventario"></h2>
+
+        <p id="descricaoObjetoInventario"></p>
+
+        <button
+            type="button"
+            class="botao-fechar-objeto"
+            onclick="fecharVisualizacaoItem()">
+            FECHAR
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/sistemas/progresso.js"></script>
+<script src="../js/sistemas/musica.js"></script>
+<script src="../js/sistemas/configuracoes.js"></script>
+<script src="../js/historia/dialogo2.js"></script>
+<script src="../js/sistemas/inventario.js"></script>
+<script src="../js/historia/porta.js"></script>
 
 </body>
-
 </html>

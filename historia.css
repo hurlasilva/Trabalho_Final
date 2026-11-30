@@ -276,20 +276,6 @@ body {
     pointer-events: none;
 }
 
-/* IMAGEM DA PERSONAGEM */
-.imagem-personagem {
-    position: absolute;
-    right: -15%;
-    bottom: 8;
-    height: 200%;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: bottom;
-    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.6));
-    pointer-events: none;
-    z-index: 2;
-}
-
 /* CAIXA DE DIÁLOGO */
 .caixa-dialogo {
     position: absolute;

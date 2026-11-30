@@ -4,9 +4,11 @@
    SANTA GLÓRIA
 ========================================== */
 
+// IDENTIFICAÇÃO DA CENA
+const CENA_DIALOGO = "historia";
+
 // ELEMENTOS DA INTERFACE
 const interfaceDialogo = document.getElementById("interfaceDialogo");
-const imagemPersonagem = document.getElementById("imagemPersonagem");
 const nomePersonagem = document.querySelector(".nome-personagem");
 const textoDialogo = document.querySelector(".texto-dialogo");
 
@@ -20,20 +22,33 @@ let dialogoAtivo = false;
 // ==========================================
 
 const falas = [
-
     {
         nome: "Amélia",
-        imagem: "../assets/imagens/personagem.png",
         texto: "Eu finalmente cheguei... Mas esse lugar parece tão estranho..."
     },
 
     {
         nome: "Amélia",
-        imagem: "../assets/imagens/personagem.png",
         texto: "Espera... O que é aquilo na porta?"
     }
-
 ];
+
+
+// ==========================================
+// SALVAR PROGRESSO DO DIÁLOGO
+// ==========================================
+
+function salvarEstadoDialogo() {
+
+    salvarEstadoCena(CENA_DIALOGO, {
+
+        falaAtual: falaAtual,
+
+        dialogoConcluido: false
+
+    });
+
+}
 
 
 // ==========================================
@@ -69,23 +84,43 @@ function mostrarFala() {
     nomePersonagem.textContent = fala.nome;
     textoDialogo.textContent = fala.texto;
 
-    if (imagemPersonagem) {
-
-        imagemPersonagem.src = fala.imagem;
-        imagemPersonagem.alt = fala.nome;
-
-    }
+    // Registra a fala que está sendo exibida
+    salvarEstadoDialogo();
 
 }
 
 
 // ==========================================
-// INICIAR DIÁLOGO
+// INICIAR OU RETOMAR DIÁLOGO
 // ==========================================
 
 function iniciarDialogo() {
 
-    falaAtual = 0;
+    const estadoSalvo = lerEstadoCena(CENA_DIALOGO);
+
+    // Se a conversa já terminou, não iniciar novamente
+    if (estadoSalvo.dialogoConcluido) {
+
+        dialogoAtivo = false;
+
+        interfaceDialogo.style.display = "none";
+
+        controlarInventario(false);
+
+        return;
+
+    }
+
+    // Recupera a última fala salva
+    falaAtual = Number.isInteger(estadoSalvo.falaAtual)
+        ? estadoSalvo.falaAtual
+        : 0;
+
+    // Proteção contra índices inválidos
+    if (falaAtual < 0 || falaAtual >= falas.length) {
+        falaAtual = 0;
+    }
+
     dialogoAtivo = true;
 
     controlarInventario(true);
@@ -120,9 +155,16 @@ function finalizarDialogo() {
 
     dialogoAtivo = false;
 
-    interfaceDialogo.style.display = "none";
+    // Registra que a conversa foi concluída
+    salvarEstadoCena(CENA_DIALOGO, {
 
-    falaAtual = 0;
+        falaAtual: falas.length,
+
+        dialogoConcluido: true
+
+    });
+
+    interfaceDialogo.style.display = "none";
 
     controlarInventario(false);
 

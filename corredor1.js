@@ -3,17 +3,44 @@
    NAVEGAÇÃO DO CORREDOR 1
 ========================================== */
 
-// VIRAR PARA A ESQUERDA
+// REGISTRAR VISITA AO CORREDOR
+marcarCenaVisitada("corredor1");
+
+
+/* ==========================================
+   VIRAR PARA A ESQUERDA
+========================================== */
+
 function virarEsquerda() {
+
+    marcarCenaVisitada("paredeEsquerda");
+
     window.location.href = "paredeEsquerda.html";
+
 }
 
-// VIRAR PARA A DIREITA
+
+/* ==========================================
+   VIRAR PARA A DIREITA
+========================================== */
+
 function virarDireita() {
+
+    marcarCenaVisitada("paredeDireita");
+
     window.location.href = "paredeDireita.html";
+
 }
 
-// SEGUIR EM FRENTE
+
+/* ==========================================
+   SEGUIR EM FRENTE
+========================================== */
+
 function seguirEmFrente() {
-    window.location.href = "corredor2.html";
+
+    marcarCenaVisitada("corredor1_zoom");
+
+    window.location.href = "corredor1_zoom.html";
+
 }

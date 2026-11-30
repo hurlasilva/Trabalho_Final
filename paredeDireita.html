@@ -24,7 +24,7 @@
         <!-- VOLTAR AO CORREDOR -->
         <button
             class="botao-voltar"
-            onclick="window.location.href='corredor1.html'"
+            onclick="voltarCorredor()"
             aria-label="Voltar ao corredor"
         >
             ↩
@@ -32,12 +32,40 @@
 
     </main>
 
+    <!-- MÚSICA -->
     <audio id="musicaFundo" loop>
         <source src="../assets/audio/audio.mp3" type="audio/mpeg">
     </audio>
 
+
+    <!-- SISTEMAS -->
+    <script src="../js/sistemas/progresso.js"></script>
     <script src="../js/sistemas/musica.js"></script>
     <script src="../js/sistemas/configuracoes.js"></script>
+
+
+    <script>
+
+        /* =====================================
+           REGISTRAR VISITA À PAREDE
+        ===================================== */
+
+        marcarCenaVisitada("paredeDireita");
+
+
+        /* =====================================
+           VOLTAR AO CORREDOR
+        ===================================== */
+
+        function voltarCorredor() {
+
+            marcarCenaVisitada("corredor1");
+
+            window.location.href = "corredor1.html";
+
+        }
+
+    </script>
 
 </body>
 </html>

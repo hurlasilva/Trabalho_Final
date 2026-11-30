@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Santa Glória - Corredor</title>
+
+    <link rel="stylesheet" href="../css/corredor1_2.css">
+</head>
+
+<body>
+
+    <main id="cenarioCorredor">
+
+        <!-- IMAGEM DE FUNDO -->
+        <img
+            id="imagemCenario"
+            src="../assets/imagens/corredor/corredor1_mao.png"
+            alt="Corredor do hospital"
+        >
+
+        <!-- OPÇÃO DE VIRAR À DIREITA -->
+        <button
+            class="seta seta-direita"
+            type="button"
+            onclick="virarDireita()"
+            aria-label="Virar à direita"
+        >
+            ❯
+        </button>
+
+        <!-- OPÇÃO DE SEGUIR EM FRENTE -->
+        <button
+            class="seta seta-frente"
+            type="button"
+            onclick="seguirEmFrente()"
+            aria-label="Seguir em frente"
+        >
+            ▲
+        </button>
+
+        <!-- Vira de costas para ir para o próximo corredor -->
+<button
+    class="botao-voltar"
+    type="button"
+    onclick="voltarCorredor()"
+    aria-label="Voltar ao corredor anterior"
+>
+    ↩ Voltar
+</button>
+
+    </main>
+
+    <!-- MÚSICA DE FUNDO -->
+    <audio id="musicaFundo" loop>
+        <source src="../assets/audio/audio.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <!-- SCRIPTS -->
+     <script src="../js/sistemas/progresso.js"></script>
+    <script src="../js/sistemas/musica.js"></script>
+    <script src="../js/sistemas/configuracoes.js"></script>
+    <script src="../js/historia/corredor1_2.js"></script>
+
+</body>
+</html>

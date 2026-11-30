@@ -1,20 +1,38 @@
 
+/* ==========================================
+   SISTEMA DE PAINEL - SANTA GLÓRIA
+========================================== */
+
 let senha = "";
 
-// CHAVE QUE IDENTIFICA O PAINEL DESTRANCADO
 const chavePainel = "painelSantaGloriaDesbloqueado";
+
 
 /* ==========================================
    VERIFICAR SE O PAINEL JÁ FOI DESTRANCADO
-   ========================================== */
+========================================== */
 
 function painelDesbloqueado() {
-    return sessionStorage.getItem(chavePainel) === "true";
+
+    return lerProgresso(chavePainel, false) === true;
+
 }
+
+
+/* ==========================================
+   SALVAR DESBLOQUEIO DO PAINEL
+========================================== */
+
+function salvarDesbloqueioPainel() {
+
+    salvarProgresso(chavePainel, true);
+
+}
+
 
 /* ==========================================
    ABRIR PAINEL
-   ========================================== */
+========================================== */
 
 function abrirPainel() {
 
@@ -22,6 +40,7 @@ function abrirPainel() {
     if (painelDesbloqueado()) {
 
         window.location.href = "porta.html";
+
         return;
 
     }
@@ -33,21 +52,29 @@ function abrirPainel() {
 
 }
 
+
 /* ==========================================
    FECHAR PAINEL
-   ========================================== */
+========================================== */
 
 function fecharPainel() {
 
-    document.getElementById("quadroOverlay").style.display = "none";
+    const overlay = document.getElementById("quadroOverlay");
+
+    if (overlay) {
+
+        overlay.style.display = "none";
+
+    }
 
     limpar();
 
 }
 
+
 /* ==========================================
    DIGITAR SENHA
-   ========================================== */
+========================================== */
 
 function digitar(numero) {
 
@@ -66,12 +93,16 @@ function digitar(numero) {
             if (senhaDigitada === "162940") {
 
                 // SALVAR O DESBLOQUEIO
-                sessionStorage.setItem(chavePainel, "true");
+                salvarDesbloqueioPainel();
 
                 // MOSTRAR O SÍMBOLO DENTRO DO PAINEL
                 const wrapper = document.querySelector(".quadro-grande-wrapper");
 
-                wrapper.classList.add("desbloqueado");
+                if (wrapper) {
+
+                    wrapper.classList.add("desbloqueado");
+
+                }
 
                 // LIMPAR A SENHA
                 limpar();
@@ -90,41 +121,105 @@ function digitar(numero) {
 
 }
 
+
 /* ==========================================
    LIMPAR SENHA
-   ========================================== */
+========================================== */
 
 function limpar() {
 
     senha = "";
 
-    document.getElementById("visor").value = "";
+    const visor = document.getElementById("visor");
+
+    if (visor) {
+
+        visor.value = "";
+
+    }
 
 }
+
 
 /* ==========================================
    ABRIR PAPEL
-   ========================================== */
+========================================== */
 
 function abrirPapel() {
 
-    document.getElementById("papelOverlay").style.display = "flex";
+    const overlay = document.getElementById("papelOverlay");
+
+    if (overlay) {
+
+        overlay.style.display = "flex";
+
+    }
 
 }
+
 
 /* ==========================================
    FECHAR PAPEL
-   ========================================== */
+========================================== */
 
 function fecharPapel() {
 
-    document.getElementById("papelOverlay").style.display = "none";
+    const overlay = document.getElementById("papelOverlay");
+
+    if (overlay) {
+
+        overlay.style.display = "none";
+
+    }
 
 }
 
+
+/* ==========================================
+   RESTAURAR ESTADO DO PAINEL
+========================================== */
+
+function restaurarPainel() {
+
+    // GARANTIR QUE OS PAINÉIS COMECEM FECHADOS
+    const quadroOverlay = document.getElementById("quadroOverlay");
+
+    const papelOverlay = document.getElementById("papelOverlay");
+
+    if (quadroOverlay) {
+
+        quadroOverlay.style.display = "none";
+
+    }
+
+    if (papelOverlay) {
+
+        papelOverlay.style.display = "none";
+
+    }
+
+    // LIMPAR QUALQUER SENHA PARCIAL
+    limpar();
+
+    // RESTAURAR O SÍMBOLO SE JÁ FOI DESTRANCADO
+    if (painelDesbloqueado()) {
+
+        const wrapper = document.querySelector(".quadro-grande-wrapper");
+
+        if (wrapper) {
+
+            wrapper.classList.add("desbloqueado");
+
+        }
+
+    }
+
+}
+
+
 /* ==========================================
    FECHAR COM ESC
-   ========================================== */
+========================================== */
 
 document.addEventListener("keydown", function(event) {
 
@@ -137,3 +232,10 @@ document.addEventListener("keydown", function(event) {
     }
 
 });
+
+
+/* ==========================================
+   INICIALIZAÇÃO
+========================================== */
+
+window.addEventListener("load", restaurarPainel);

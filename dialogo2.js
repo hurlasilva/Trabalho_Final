@@ -4,6 +4,10 @@
    SANTA GLÓRIA
 ========================================== */
 
+// IDENTIFICAÇÃO DA CENA
+const CENA_DIALOGO_PORTA = "porta";
+
+
 // ELEMENTOS DA INTERFACE
 const interfaceDialogo = document.getElementById("interfaceDialogo");
 const imagemPersonagem = document.getElementById("imagemPersonagem");
@@ -14,6 +18,7 @@ const textoDialogo = document.querySelector(".texto-dialogo");
 const opcoesDialogo = document.getElementById("opcoesDialogo");
 const apresentacaoUniforme = document.getElementById("apresentacaoUniforme");
 
+
 // CONTROLE DA CONVERSA
 let falaAtual = 0;
 let falas = [];
@@ -23,6 +28,44 @@ let dialogoUniformeFinalizado = false;
 
 let escolhaAmelia = 0;
 let etapaConversa = 0;
+
+let uniformeEscolhido = null;
+
+// Identifica qual parte da cena está acontecendo
+let faseDialogoPorta = "inativo";
+
+
+// ==========================================
+// SALVAR ESTADO COMPLETO DO DIÁLOGO
+// ==========================================
+
+function salvarEstadoDialogoPorta() {
+
+    salvarEstadoCena(CENA_DIALOGO_PORTA, {
+
+        dialogoPorta: {
+
+            fase: faseDialogoPorta,
+
+            falaAtual: falaAtual,
+
+            falas: falas,
+
+            dialogoAtivo: dialogoAtivo,
+
+            dialogoUniformeFinalizado: dialogoUniformeFinalizado,
+
+            escolhaAmelia: escolhaAmelia,
+
+            etapaConversa: etapaConversa,
+
+            uniformeEscolhido: uniformeEscolhido
+
+        }
+
+    });
+
+}
 
 
 // ==========================================
@@ -67,6 +110,11 @@ function mostrarFala() {
 
     }
 
+    faseDialogoPorta = "falando";
+
+    // Salva a fala atualmente exibida
+    salvarEstadoDialogoPorta();
+
 }
 
 
@@ -81,26 +129,17 @@ function iniciarDialogoPersonalizado(novasFalas) {
     falaAtual = 0;
     dialogoAtivo = true;
 
+    faseDialogoPorta = "falando";
+
     controlarInventario(true);
 
     if (opcoesDialogo) {
         opcoesDialogo.style.display = "none";
     }
 
-    const fala = falas[0];
-
-    nomePersonagem.textContent = fala.nome;
-    textoDialogo.textContent = fala.texto;
-
-    if (imagemPersonagem) {
-
-        imagemPersonagem.src = fala.imagem;
-        imagemPersonagem.alt = fala.nome;
-        imagemPersonagem.style.display = "block";
-
-    }
-
     interfaceDialogo.style.display = "block";
+
+    mostrarFala();
 
 }
 
@@ -117,6 +156,11 @@ function reproduzirSomEIniciarDialogo() {
 
     interfaceDialogo.style.display = "none";
     dialogoAtivo = false;
+
+    // Registra que a conversa está aguardando a fala de Iara
+    faseDialogoPorta = "aguardandoIara";
+
+    salvarEstadoDialogoPorta();
 
     const efeitosAtivos =
         localStorage.getItem("efeitosAtivos") !== "false";
@@ -279,12 +323,16 @@ function mostrarEscolhasAmelia() {
 
     dialogoAtivo = false;
 
+    faseDialogoPorta = "escolhas";
+
     nomePersonagem.textContent = "Amélia";
 
     if (imagemPersonagem) {
 
         imagemPersonagem.src = "../assets/imagens/personagem.png";
         imagemPersonagem.alt = "Amélia";
+
+        imagemPersonagem.style.display = "block";
 
     }
 
@@ -358,6 +406,9 @@ function mostrarEscolhasAmelia() {
     opcoesDialogo.style.display = "flex";
 
     interfaceDialogo.style.display = "block";
+
+    // Registra qual escolha está sendo apresentada
+    salvarEstadoDialogoPorta();
 
 }
 
@@ -467,6 +518,10 @@ function finalizarDialogo() {
 
     } else {
 
+        faseDialogoPorta = "inativo";
+
+        salvarEstadoDialogoPorta();
+
         controlarInventario(false);
 
     }
@@ -481,6 +536,8 @@ function finalizarDialogo() {
 function iniciarEscolhaUniforme() {
 
     dialogoAtivo = false;
+
+    faseDialogoPorta = "escolhaUniforme";
 
     controlarInventario(true);
 
@@ -497,7 +554,21 @@ function iniciarEscolhaUniforme() {
     textoDialogo.textContent =
         "Um uniforme... Será que devo experimentar?";
 
+    opcoesDialogo.innerHTML = `
+
+        <button type="button" onclick="escolherUniforme(0)">
+            Acho que devo experimentar este uniforme.
+        </button>
+
+        <button type="button" onclick="escolherUniforme(1)">
+            Finalmente, algo que pode me ajudar a passar despercebida.
+        </button>
+
+    `;
+
     opcoesDialogo.style.display = "flex";
+
+    salvarEstadoDialogoPorta();
 
 }
 
@@ -507,6 +578,10 @@ function iniciarEscolhaUniforme() {
 // ==========================================
 
 function escolherUniforme(opcao) {
+
+    if (opcao !== 0 && opcao !== 1) return;
+
+    uniformeEscolhido = opcao;
 
     opcoesDialogo.style.display = "none";
 
@@ -518,7 +593,11 @@ function escolherUniforme(opcao) {
 
     ];
 
+    faseDialogoPorta = "apresentacaoUniforme";
+
     textoDialogo.textContent = escolhas[opcao];
+
+    salvarEstadoDialogoPorta();
 
     setTimeout(function() {
 
@@ -527,6 +606,29 @@ function escolherUniforme(opcao) {
         apresentacaoUniforme.style.display = "flex";
 
     }, 900);
+
+}
+
+
+// ==========================================
+// INICIAR DIÁLOGO DEPOIS DO UNIFORME
+// ==========================================
+
+function iniciarDialogoAposUniforme() {
+
+    apresentacaoUniforme.style.display = "none";
+
+    dialogoUniformeFinalizado = true;
+
+    iniciarDialogoPersonalizado([
+
+        {
+            nome: "Amélia",
+            imagem: "../assets/imagens/personagem.png",
+            texto: "Finalmente, agora posso segu-"
+        }
+
+    ]);
 
 }
 
@@ -543,21 +645,7 @@ function fecharApresentacaoUniforme(event) {
 
     }
 
-    apresentacaoUniforme.style.display = "none";
-
-    const falasDepoisUniforme = [
-
-        {
-            nome: "Amélia",
-            imagem: "../assets/imagens/personagem.png",
-            texto: "Finalmente, agora posso segu-"
-        }
-
-    ];
-
-    dialogoUniformeFinalizado = true;
-
-    iniciarDialogoPersonalizado(falasDepoisUniforme);
+    iniciarDialogoAposUniforme();
 
 }
 
@@ -617,6 +705,10 @@ function seguirIara() {
 
     dialogoAtivo = false;
 
+    faseDialogoPorta = "concluido";
+
+    salvarEstadoDialogoPorta();
+
     controlarInventario(true);
 
     interfaceDialogo.style.display = "none";
@@ -625,7 +717,9 @@ function seguirIara() {
     const somPassos = document.getElementById("somPassos");
 
     // ESCURECER A TELA
-    transicao.classList.add("ativa");
+    if (transicao) {
+        transicao.classList.add("ativa");
+    }
 
     // AGUARDAR O ESCURECIMENTO
     setTimeout(function() {
@@ -665,3 +759,155 @@ function seguirIara() {
     }, 1500);
 
 }
+
+
+// ==========================================
+// RESTAURAR ESTADO DO DIÁLOGO
+// AO VOLTAR PARA A PÁGINA
+// ==========================================
+
+function restaurarDialogoPorta() {
+
+    const estadoCena = lerEstadoCena(CENA_DIALOGO_PORTA);
+
+    const estado = estadoCena.dialogoPorta;
+
+    // Não existe diálogo salvo
+    if (!estado || !estado.fase) {
+        return;
+    }
+
+    faseDialogoPorta = estado.fase;
+
+    falaAtual = Number.isInteger(estado.falaAtual)
+        ? estado.falaAtual
+        : 0;
+
+    falas = Array.isArray(estado.falas)
+        ? estado.falas
+        : [];
+
+    etapaConversa = Number.isInteger(estado.etapaConversa)
+        ? estado.etapaConversa
+        : 0;
+
+    escolhaAmelia = Number.isInteger(estado.escolhaAmelia)
+        ? estado.escolhaAmelia
+        : 0;
+
+    dialogoUniformeFinalizado =
+        estado.dialogoUniformeFinalizado === true;
+
+    uniformeEscolhido = estado.uniformeEscolhido ?? null;
+
+
+    // ESCONDER ELEMENTOS TEMPORÁRIOS
+    if (apresentacaoUniforme) {
+        apresentacaoUniforme.style.display = "none";
+    }
+
+    if (opcoesDialogo) {
+        opcoesDialogo.style.display = "none";
+    }
+
+
+    // RETOMAR UMA CONVERSA EM ANDAMENTO
+    if (faseDialogoPorta === "falando") {
+
+        dialogoAtivo = true;
+
+        controlarInventario(true);
+
+        interfaceDialogo.style.display = "block";
+
+        if (falaAtual >= 0 && falaAtual < falas.length) {
+
+            mostrarFala();
+
+        } else {
+
+            finalizarDialogo();
+
+        }
+
+        return;
+
+    }
+
+
+    // RETOMAR UMA ETAPA DE ESCOLHAS
+    if (faseDialogoPorta === "escolhas") {
+
+        dialogoAtivo = false;
+
+        controlarInventario(true);
+
+        interfaceDialogo.style.display = "block";
+
+        mostrarEscolhasAmelia();
+
+        return;
+
+    }
+
+
+    // RETOMAR A ESCOLHA DO UNIFORME
+    if (faseDialogoPorta === "escolhaUniforme") {
+
+        dialogoAtivo = false;
+
+        iniciarEscolhaUniforme();
+
+        return;
+
+    }
+
+
+    // SE A APRESENTAÇÃO ESTAVA ABERTA,
+    // CONTINUAR APÓS ELA, SEM REABRI-LA
+    if (faseDialogoPorta === "apresentacaoUniforme") {
+
+        iniciarDialogoAposUniforme();
+
+        return;
+
+    }
+
+
+    // SE ESTAVA AGUARDANDO O DIÁLOGO DE IARA,
+    // CONTINUAR DIRETAMENTE, SEM REPETIR O ÁUDIO
+    if (faseDialogoPorta === "aguardandoIara") {
+
+        iniciarProximoDialogo();
+
+        return;
+
+    }
+
+
+    // CONVERSA JÁ CONCLUÍDA
+    if (
+        faseDialogoPorta === "concluido" ||
+        faseDialogoPorta === "inativo"
+    ) {
+
+        dialogoAtivo = false;
+
+        interfaceDialogo.style.display = "none";
+
+        controlarInventario(false);
+
+    }
+
+}
+
+
+// ==========================================
+// RESTAURAR APÓS CARREGAR A PÁGINA
+// ==========================================
+
+window.addEventListener("load", function() {
+
+    restaurarDialogoPorta();
+
+});

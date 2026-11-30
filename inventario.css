@@ -5,8 +5,10 @@
 
 .inventario-jogador {
     position: fixed;
+
     bottom: 2%;
     left: 3%;
+
     width: 94%;
     min-height: 105px;
 
